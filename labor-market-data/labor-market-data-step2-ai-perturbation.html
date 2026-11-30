@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="../assets/oai-logo-icon.png">
+<title>Step 2: Post-AI System Perturbation Layer — Labor Market Data &amp; Transition Intelligence | Opportunity AI</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800;900&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap');
+
+:root {
+  --oai-purple:      #C68AF1;
+  --oai-lilac:       #94A1FD;
+  --oai-light-blue:  #7FBEFF;
+  --oai-black:       #0F1115;
+  --oai-dark-purple: #5D5AB8;
+  --oai-pink:        #F5A5A1;
+  --oai-blue:        #4D95DF;
+  --oai-dark-blue:   #006F97;
+  --oai-green:       #19C572;
+  --oai-dark-green:  #02743D;
+  --oai-red:         #FF2E00;
+  --oai-gold:        #DEBA00;
+  --oai-tan:         #B7AB8F;
+  --oai-white:       #FFFFFF;
+  --rule:            #E4E6EB;
+  --muted:           #5A606D;
+  --wash:            #F7F8FA;
+  --wash-warm:       #FBF9F5;
+  --font-heading:    'Alexandria', system-ui, -apple-system, sans-serif;
+  --font-body:       'Poppins', system-ui, -apple-system, sans-serif;
+  --font-mono:       'JetBrains Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--oai-white);
+  color: var(--oai-black);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 32px 120px;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  margin: 0 0 0.5em;
+}
+h1 { font-size: clamp(2.1rem, 4.3vw, 3.3rem); }
+h2 { font-size: clamp(1.5rem, 2.9vw, 2.1rem); margin-top: 0; }
+h3 { font-size: clamp(1.12rem, 1.9vw, 1.35rem); }
+h4 { font-size: 1rem; font-weight: 700; letter-spacing: 0; }
+
+p { margin: 0 0 1em; }
+a { color: var(--oai-dark-blue); text-decoration: none; border-bottom: 1px solid rgba(0,111,151,0.3); }
+a:hover { border-bottom-color: var(--oai-dark-blue); }
+
+/* Masthead */
+.masthead {
+  border-top: 10px solid var(--oai-black);
+  padding-top: 36px;
+  margin-bottom: 48px;
+}
+.shapes { display: flex; gap: 8px; margin-bottom: 24px; }
+.shapes span { height: 12px; border-radius: 999px; }
+.s1 { width: 96px;  background: var(--oai-green); }
+.s2 { width: 60px;  background: var(--oai-purple); }
+.s3 { width: 132px; background: var(--oai-light-blue); }
+.s4 { width: 40px;  background: var(--oai-pink); }
+.s5 { width: 74px;  background: var(--oai-gold); }
+
+.eyebrow {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.standfirst {
+  font-size: 1.13rem;
+  line-height: 1.6;
+  max-width: 84ch;
+  color: #23272F;
+}
+.meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 14px 0;
+  margin-top: 28px;
+}
+.meta-bar strong { color: var(--oai-black); }
+
+/* Step Progress Pill Bar */
+.process-nav {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin: 28px 0 48px;
+}
+.step-pill {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+  background: var(--wash);
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.step-pill .num {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  display: block;
+  margin-bottom: 4px;
+}
+.step-pill.done {
+  background: #F0FBF5;
+  color: #1B2420;
+  border-color: #9CE4BE;
+}
+.step-pill.done .num { color: var(--oai-dark-green); }
+.step-pill.active {
+  background: var(--oai-black);
+  color: var(--oai-white);
+  border-color: var(--oai-black);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+.step-pill.active .num { color: var(--oai-green); }
+
+/* Sections */
+section { margin-top: 72px; }
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  border-bottom: 3px solid var(--oai-black);
+  padding-bottom: 12px;
+  margin-bottom: 28px;
+}
+.sec-num {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: 2.3rem;
+  line-height: 1;
+  color: var(--oai-purple);
+}
+.sec-head h2 { margin: 0; }
+.lede { font-size: 1.04rem; max-width: 84ch; color: #2B303A; margin-bottom: 28px; }
+
+/* Callouts */
+.callout {
+  background: var(--wash);
+  border-left: 6px solid var(--oai-lilac);
+  padding: 20px 24px;
+  margin: 26px 0;
+  border-radius: 0 8px 8px 0;
+}
+.callout.warn { border-left-color: var(--oai-red); background: #FFF8F6; }
+.callout.key  { border-left-color: var(--oai-green); background: #F3FBF7; }
+.callout.gold { border-left-color: var(--oai-gold); background: #FDFBF0; }
+.callout h4 { margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+.callout p:last-child { margin-bottom: 0; }
+
+/* Diagram Container */
+.diagram-box {
+  background: #FAFBFD;
+  border: 1.5px solid var(--rule);
+  border-radius: 12px;
+  padding: 28px 24px 20px;
+  margin: 28px 0 36px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+}
+.diagram-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+.diagram-title h3 { margin: 0; font-size: 1.15rem; }
+.diagram-legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+.legend-item { display: flex; align-items: center; gap: 6px; }
+.legend-swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+/* Interactive Inspector Banner under SVG */
+.inspector-banner {
+  margin-top: 16px;
+  padding: 16px 20px;
+  background: var(--oai-white);
+  border: 1.5px solid var(--oai-dark-purple);
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  font-size: 0.88rem;
+}
+.inspector-banner .ins-kicker {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--oai-dark-purple);
+  margin-bottom: 4px;
+}
+.inspector-banner h4 { margin: 0 0 4px; font-size: 1rem; }
+.inspector-banner p { margin: 0; color: #2B303A; }
+.svg-node { cursor: pointer; transition: opacity 0.15s ease; }
+.svg-node:hover { opacity: 0.88; }
+
+/* 4-Category AI Trusted Spine Grid */
+.spine-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin: 24px 0;
+}
+.spine-card {
+  border: 1px solid var(--rule);
+  border-top: 5px solid var(--oai-dark-purple);
+  border-radius: 10px;
+  padding: 20px 22px;
+  background: var(--oai-white);
+}
+.spine-card.c2 { border-top-color: var(--oai-green); }
+.spine-card.c3 { border-top-color: var(--oai-blue); }
+.spine-card.c4 { border-top-color: var(--oai-gold); }
+.spine-card .cat-tag {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 6px;
+}
+.spine-card h3 { font-size: 1.08rem; margin-bottom: 10px; }
+.spine-card ul { margin: 0; padding-left: 18px; font-size: 0.86rem; color: #2B303A; }
+.spine-card li { margin-bottom: 8px; }
+.spine-card li:last-child { margin-bottom: 0; }
+
+/* Filter Bar */
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+.filter-btn {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.74rem;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--wash);
+  color: var(--oai-black);
+  cursor: pointer;
+}
+.filter-btn.active {
+  background: var(--oai-black);
+  color: var(--oai-white);
+  border-color: var(--oai-black);
+}
+
+/* Perturbation Cards */
+.pert-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+.pert-card {
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--oai-white);
+}
+.pert-card.shock { border-left: 7px solid var(--oai-red); }
+.pert-card.lever { border-left: 7px solid var(--oai-green); }
+.pert-card.trap  { border-left: 7px solid var(--oai-gold); }
+
+.pert-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 15px 22px;
+  background: var(--wash);
+  border-bottom: 1px solid var(--rule);
+}
+.pert-title-wrap { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.pert-code {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.78rem;
+  padding: 3px 8px;
+  border-radius: 4px;
+  color: #fff;
+}
+.code-shock { background: #C92300; }
+.code-lever { background: #02743D; }
+.code-trap  { background: #8A6D00; }
+
+.pert-head h3 { margin: 0; font-size: 1.12rem; }
+.pert-target { font-family: var(--font-mono); font-size: 0.76rem; color: var(--muted); }
+
+.pert-body {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 22px;
+  padding: 18px 22px;
+  font-size: 0.89rem;
+}
+.pert-col h5 {
+  font-family: var(--font-heading);
+  font-size: 0.69rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 6px;
+}
+.pert-col p { margin: 0; line-height: 1.55; }
+
+/* Badges */
+.badge {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.b-shock { background: #FFE5E0; color: #9E1C00; border: 1px solid #FFAFA0; }
+.b-lever { background: #D1F7E5; color: #025E31; border: 1px solid #86E6B8; }
+.b-trap  { background: #FFF4CC; color: #665200; border: 1px solid #F0D56C; }
+
+/* Tables */
+.scroll { overflow-x: auto; margin: 24px 0; }
+table { border-collapse: collapse; width: 100%; min-width: 780px; font-size: 0.87rem; }
+th {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: left;
+  border-bottom: 2px solid var(--oai-black);
+  padding: 11px 12px;
+  background: var(--wash);
+}
+td { border-bottom: 1px solid var(--rule); padding: 12px; vertical-align: top; }
+tbody tr:hover { background: var(--wash); }
+
+/* Heat Zones */
+.heat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 24px;
+}
+.heat-card {
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 22px;
+  background: var(--oai-white);
+}
+.heat-card.crowded { border-top: 6px solid var(--oai-red); background: #FFF9F7; }
+.heat-card.emerging { border-top: 6px solid var(--oai-blue); background: #F7FBFF; }
+.heat-card.whitespace { border-top: 6px solid var(--oai-green); background: #F3FBF7; }
+.heat-tag {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 6px;
+}
+.heat-card h3 { font-size: 1.12rem; margin-bottom: 10px; }
+.heat-card ul { padding-left: 18px; font-size: 0.84rem; margin: 0 0 12px; }
+.heat-card li { margin-bottom: 6px; }
+.heat-card p { font-size: 0.84rem; margin: 0; color: #2B303A; }
+
+footer {
+  margin-top: 80px;
+  border-top: 3px solid var(--oai-black);
+  padding-top: 20px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 860px) {
+  .process-nav { grid-template-columns: 1fr; }
+  .spine-grid { grid-template-columns: 1fr; }
+  .pert-body { grid-template-columns: 1fr; gap: 14px; }
+  .heat-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div style="background:#000000; color:#FFFFFF; font-family:'Alexandria',system-ui,sans-serif; font-size:12px; font-weight:700; padding:7px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; letter-spacing:0.02em;">
+  <div>
+    <a href="index.html" style="color:#7FBEFF; text-decoration:none;">← Labor Market Data Suite Hub</a>
+    <span style="color:#666; margin:0 8px;">|</span>
+    <span style="color:#FFFFFF; font-weight:600;">Opportunity AI · Economic Opportunity × AI Field Map</span>
+  </div>
+  <div style="display:flex; gap:14px; flex-wrap:wrap;">
+    <a href="labor-market-data-executive-summary.html" style="color:#C68AF1; text-decoration:none;">Executive Paper</a>
+    <a href="labor-market-data-step1-baseline.html" style="color:#E5E7EB; text-decoration:none;">Step 1</a>
+    <a href="labor-market-data-step2-ai-perturbation.html" style="color:#E5E7EB; text-decoration:none;">Step 2</a>
+    <a href="labor-market-data-step3-subproblems.html" style="color:#E5E7EB; text-decoration:none;">Step 3</a>
+    <a href="labor-market-data-step4-actor-landscape.html" style="color:#E5E7EB; text-decoration:none;">Step 4</a>
+    <a href="labor-market-data-step5-actionable-portfolio.html" style="color:#19C572; text-decoration:none;">Step 5 Portfolio</a>
+  </div>
+</div>
+
+
+<div class="wrap">
+
+  <!-- MASTHEAD -->
+  <div class="masthead">
+    <div class="shapes"><span class="s1"></span><span class="s2"></span><span class="s3"></span><span class="s4"></span><span class="s5"></span></div>
+    <div class="eyebrow">Opportunity AI · EO × AI Field Map · 5-Step Co-Designed Pipeline (v3)</div>
+    <h1>Step 2: The Post-AI System Perturbation Layer<br><span style="color:var(--oai-dark-purple)">Arena: Labor Market Data, Task Foresight &amp; Transition Intelligence</span></h1>
+    <p class="standfirst">
+      Layering 2023–2026 generative and agentic AI onto our strictly pre-2023 baseline reveals a simultaneous <strong>sensory-velocity crisis</strong> and <strong>first-party telemetry breakthrough</strong>. Here we map the <strong>5 Negative AI Shocks (🔴)</strong>, <strong>5 Positive AI Levers (🟢)</strong>, <strong>4 False-Efficiency Traps (🟡)</strong>, and the <strong>2026 Opportunity AI Working Group &amp; Bio Book Heat Overlay</strong> across our Meadows system pipeline.
+    </p>
+    <div class="meta-bar">
+      <div><strong>Domain:</strong> Labor Market Intelligence &amp; Transitions (<code>labor-market-intelligence-and-transitions</code>)</div>
+      <div><strong>Arena:</strong> Labor Market Data (<code>labor-market-data</code>)</div>
+      <div><strong>AI-Era Evaluators:</strong> Anthropic Economic Index, Stanford DEL/ADP, BGI/HBS/Revelio, Brookings/O@W, Coleridge/RIPL, Renaissance/Metaculus, OAI WG</div>
+      <div><strong>Date:</strong> October 29, 2026</div>
+    </div>
+
+    <!-- 5-Step Process Bar -->
+    <div class="process-nav">
+      <a class="step-pill done" href="labor-market-data-step1-baseline.html" style="text-decoration:none; color:inherit;">
+        <span class="num">Step 1 · Complete ✓</span>
+        <strong>Pre-AI Baseline System</strong><br>2 Paradigms, 2 Gaps, Gates 0a–0c &amp; 8 ToCs
+      </a>
+      <a class="step-pill active" href="labor-market-data-step2-ai-perturbation.html" style="text-decoration:none; color:inherit;">
+        <span class="num">Step 2 · Current</span>
+        <strong>AI Perturbation Layer</strong><br>5 Shocks, 5 Levers, 4 Traps &amp; 2026 Heat
+      </a>
+      <a class="step-pill done" href="labor-market-data-step3-subproblems.html" style="text-decoration:none; color:inherit;">
+        <span class="num">Step 3 · Complete ✓</span>
+        <strong>Bipartite Sub-Problem Graph</strong><br>4-layer graph &amp; switchable projections
+      </a>
+      <a class="step-pill done" href="labor-market-data-step4-actor-landscape.html" style="text-decoration:none; color:inherit;">
+        <span class="num">Step 4 · Complete ✓</span>
+        <strong>Unbundled Actor Landscape</strong><br>8-column footprint matrix + 70+ entities
+      </a>
+      <a class="step-pill done" href="labor-market-data-step5-actionable-portfolio.html" style="text-decoration:none; color:inherit;">
+        <span class="num">Step 5 + Executive Paper ↗</span>
+        <strong>Actionable Funder Portfolio (v3)</strong><br>Bucket A &amp; Bucket B + Multi-Root Switcher
+      </a>
+    </div>
+  </div>
+
+  <!-- HEADLINE SYNTHESIS CALLOUT -->
+  <div class="callout warn">
+    <h4>The Headline AI Perturbation Paradox: "Silent Entry-Level Collapse (-13%)" &amp; "57% Task Augmentation" vs. "The $4M Unused Exposure Dashboard Trap"</h4>
+    <p>
+      Why did early 2023–2024 LLM exposure indices (<em>"80% of workers exposed on paper"</em>) repeat the exact failure mode of 2013’s <em>Frey &amp; Osborne (47%)</em> vs. <em>Arntz et al. (9%)</em> debate—and why do so many well-intentioned philanthropy-funded AI labor indices still go unused?
+    </p>
+    <p>
+      Step 2 combines hard 2024–2026 empirical telemetry with diagnostics from Opportunity AI’s <strong>August 2026 Labor Market Data Working Group</strong>:
+      <br><strong>1. Inside-the-Firm Task Mutation &amp; Silent Entry-Level Compression (Shocks 01 &amp; 02):</strong> First-party telemetry from the <strong>Anthropic Economic Index (2025–2026)</strong> proves real AI usage splits <strong>57% task augmentation vs. 43% task automation</strong> inside surviving jobs, while <strong>Stanford Digital Economy Lab + ADP payroll telemetry across 25M+ workers</strong> (<em>"Canaries in the Coal Mine?"</em>) reveals a <strong>~13% relative employment drop for early-career workers aged 22–25</strong> in AI-exposed roles even as age 30+ headcount holds steady. Because firms freeze junior hiring rather than filing mass-layoff WARN notices, legacy surveys and reactive post-layoff retraining (<strong>ToCs 01 &amp; 06</strong>) are flying blind.
+      <br><strong>2. The Hiring Funnel DDoS &amp; The 0.14% Pledge Reality (Shock 03 / New Loop R3):</strong> <strong>BGI &amp; HBS’s Feb 2024 audit of 77M hires</strong> proved that corporate pledges to drop degree text from job postings shifted net non-degreed hiring by just <strong>0.14%</strong>—and now AI auto-apply bots vs. defensive ATS filters (<strong>Loop R3</strong>) are corrupting scraped job postings even further.
+      <br><strong>3. The Winning Architecture Pairs an Open Telemetry + Enhanced Wage Record Spine (Lever 01) with 4 Decision-Coupled Appliances (Lever 03) &amp; Modernized Sectoral/Joint-Trust Compacts (Lever 05):</strong> Directly answering <strong>Matt Zieger’s</strong> warning against <em>"$4M data indices with no end-user"</em> (<strong>Trap 01</strong>) and <strong>Dan Restuccia’s</strong> diagnosis of capacity-starved state LMI agencies (<strong>Trap 03</strong>).
+    </p>
+  </div>
+
+  <!-- SECTION 01: PERTURBED MEADOWS SYSTEM DIAGRAM -->
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>The Post-AI Perturbed Meadows System Map</h2></div>
+    <p class="lede">
+      Below is our Step 1 baseline system with all <strong>14 AI-era perturbations overlaid directly onto the stocks, flows, threshold gates, and feedback loops</strong> they hit—including the new AI-induced system trap, <strong>Reinforcing Loop R3 (The Zero-Sum AI Hiring Funnel DDoS &amp; Ghost-Job Spiral)</strong>. <em>Click any perturbation badge or system node in the SVG to inspect its mechanism and 2024–2026 empirical evidence.</em>
+    </p>
+
+    <div class="diagram-box">
+      <div class="diagram-title">
+        <h3>Post-AI System Perturbations: 5 Shocks (🔴 S1–S5), 5 Levers (🟢 L1–L5) &amp; 4 Traps (🟡 T1–T4)</h3>
+        <div class="diagram-legend">
+          <span class="legend-item"><span class="legend-swatch" style="background:#FF2E00"></span> 🔴 Negative AI Shock (S1–S5)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#02743D"></span> 🟢 Positive AI Lever (L1–L5)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#DEBA00"></span> 🟡 False-Efficiency Trap (T1–T4)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#0F1115"></span> Baseline Meadows Stock / Flow</span>
+        </div>
+      </div>
+
+      <!-- Crisp Responsive SVG Perturbed System Diagram -->
+      <svg viewBox="0 0 1120 675" width="100%" height="auto" style="display:block; margin: 0 auto; font-family: 'Poppins', sans-serif;">
+        <defs>
+          <marker id="arrow-black" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F1115"/>
+          </marker>
+          <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#02743D"/>
+          </marker>
+          <marker id="arrow-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#B59200"/>
+          </marker>
+          <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#FF2E00"/>
+          </marker>
+        </defs>
+
+        <!-- TOP BALANCING LOOP B1 + SHOCK 01 + LEVER 04 -->
+        <path d="M 975 225 C 975 48, 145 48, 145 225" fill="none" stroke="#DEBA00" stroke-width="2.5" stroke-dasharray="7,5" marker-end="url(#arrow-gold)"/>
+        <g class="svg-node" onclick="inspectPert('shock-01')">
+          <rect x="65" y="14" width="480" height="62" rx="8" fill="#FFF0ED" stroke="#FF2E00" stroke-width="1.8"/>
+          <text x="80" y="34" font-family="Alexandria, sans-serif" font-weight="800" font-size="10.3" fill="#9E1C00">
+            🔴 SHOCK 01 · SUB-12-MO TASK MUTATION VELOCITY vs. 3–7 YR LOOP B1 LAG
+          </text>
+          <text x="80" y="50" font-size="9.4" fill="#23272F">
+            AI mutates subtasks inside surviving jobs every 6–18 mos (Anthropic 57% aug / 43% auto);
+          </text>
+          <text x="80" y="64" font-size="9.4" fill="#23272F">
+            6-digit SOC surveys &amp; 12–36 mo college approval cycles suffer a sensory blackout.
+          </text>
+        </g>
+
+        <g class="svg-node" onclick="inspectPert('lever-04')">
+          <rect x="565" y="14" width="490" height="62" rx="8" fill="#E6F9F0" stroke="#02743D" stroke-width="1.8"/>
+          <text x="580" y="34" font-family="Alexandria, sans-serif" font-weight="800" font-size="10.3" fill="#025E31">
+            🟢 LEVER 04 &amp; L2 · PROBABILISTIC FORECASTING TOURNAMENTS + AI SYLLABUS DIFFING
+          </text>
+          <text x="580" y="50" font-size="9.4" fill="#23272F">
+            Renaissance + Metaculus calibrated forecasting hubs replace static paper exposure models;
+          </text>
+          <text x="580" y="64" font-size="9.4" fill="#23272F">
+            LLM syllabus/transcript inference (L2) maps college curricula to shifting tasks in hours.
+          </text>
+        </g>
+
+        <!-- EXPRESS PUBLIC-GOOD TELEMETRY + 4 APPLIANCES ARCH (LEVER 01 + LEVER 03) -->
+        <path d="M 195 230 C 360 95, 760 95, 945 230" fill="none" stroke="#19C572" stroke-width="3.5" marker-end="url(#arrow-green)"/>
+        <g class="svg-node" onclick="inspectPert('lever-01')">
+          <rect x="285" y="92" width="550" height="48" rx="8" fill="#02743D" stroke="#19C572" stroke-width="1.5"/>
+          <text x="560" y="112" text-anchor="middle" font-family="Alexandria, sans-serif" font-weight="800" font-size="10.3" fill="#FFFFFF">
+            🟢 LEVER 01 + LEVER 03 · FRONTIER TASK/PAYROLL TELEMETRY SPINE → 4 DECISION APPLIANCES
+          </text>
+          <text x="560" y="128" text-anchor="middle" font-size="9.3" fill="#D1F7E5">
+            Anthropic Task Index + ADP Payroll + State UI Enhanced Wage Records → Turnkey Tools for Colleges, Employers, States &amp; Workers
+          </text>
+        </g>
+
+        <!-- MAIN STOCKS & FLOWS PIPELINE (Y = 230 to 348) -->
+        <!-- Stock 1 -->
+        <g class="svg-node" onclick="inspectPert('shock-02')">
+          <rect x="25" y="230" width="205" height="118" rx="10" fill="#0F1115" stroke="#FF2E00" stroke-width="2"/>
+          <text x="40" y="254" font-family="Alexandria, sans-serif" font-weight="700" font-size="9.6" fill="#7FBEFF">STOCK 1 · INSIDE FIRMS</text>
+          <text x="40" y="274" font-family="Alexandria, sans-serif" font-weight="800" font-size="12.8" fill="#FFFFFF">Subtask Mutation &amp;</text>
+          <text x="40" y="291" font-family="Alexandria, sans-serif" font-weight="800" font-size="12.8" fill="#FFFFFF">Silent Junior Freeze</text>
+          <text x="40" y="312" font-size="9.8" fill="#FFAFA0">🔴 S2: -13% age 22–25 payroll</text>
+          <text x="40" y="328" font-size="9.8" fill="#C4C9D4">drop in AI-exposed roles (ADP)</text>
+        </g>
+
+        <!-- Flow A Perturbations -->
+        <line x1="230" y1="288" x2="322" y2="288" stroke="#0F1115" stroke-width="3.5" marker-end="url(#arrow-black)"/>
+        <g class="svg-node" onclick="inspectPert('trap-02')">
+          <rect x="214" y="154" width="136" height="58" rx="6" fill="#FFF4CC" stroke="#DEBA00" stroke-width="1.5"/>
+          <text x="282" y="171" text-anchor="middle" font-family="Alexandria, sans-serif" font-weight="800" font-size="9.1" fill="#665200">🟡 TRAP 02 vs. 🟢 L1</text>
+          <text x="282" y="185" text-anchor="middle" font-size="8.6" fill="#23272F">LLM Wrappers on Noisy</text>
+          <text x="282" y="198" text-anchor="middle" font-size="8.6" fill="#23272F">Scraped Job Ads vs. Clio/ADP</text>
+          <circle cx="276" cy="288" r="11" fill="#4D95DF" stroke="#fff" stroke-width="2"/>
+          <text x="276" y="292" text-anchor="middle" font-weight="700" font-size="10" fill="#fff">A</text>
+        </g>
+
+        <!-- Stock 2 (The $4M Exposure Index Shelfware Zone) -->
+        <g class="svg-node" onclick="inspectPert('trap-01')">
+          <rect x="326" y="230" width="215" height="118" rx="10" fill="#0F1115" stroke="#DEBA00" stroke-width="2"/>
+          <text x="342" y="254" font-family="Alexandria, sans-serif" font-weight="700" font-size="9.6" fill="#DEBA00">STOCK 2 · THE "$4M INDEX" TRAP</text>
+          <text x="342" y="274" font-family="Alexandria, sans-serif" font-weight="800" font-size="12.8" fill="#FFFFFF">Static AI Exposure Maps</text>
+          <text x="342" y="291" font-family="Alexandria, sans-serif" font-weight="800" font-size="12.8" fill="#FFFFFF">&amp; Unlinked Portals</text>
+          <text x="342" y="312" font-size="9.8" fill="#FFF4CC">🟡 T1: "80% paper exposure"</text>
+          <text x="342" y="328" font-size="9.8" fill="#FFAFA0">tables with zero buyer (Zieger)</text>
+        </g>
+
+        <!-- Flow B Perturbations -->
+        <line x1="541" y1="288" x2="625" y2="288" stroke="#0F1115" stroke-width="3.5" marker-end="url(#arrow-black)"/>
+        <g class="svg-node" onclick="inspectPert('lever-03')">
+          <rect x="504" y="152" width="160" height="62" rx="6" fill="#E6F9F0" stroke="#02743D" stroke-width="1.5"/>
+          <text x="584" y="169" text-anchor="middle" font-family="Alexandria, sans-serif" font-weight="800" font-size="9.1" fill="#025E31">🟢 LEVER 03 · 4 APPLIANCES</text>
+          <text x="584" y="182" text-anchor="middle" font-size="8.6" fill="#23272F">Colleges, Firms, States, Workers</text>
+          <text x="584" y="195" text-anchor="middle" font-size="8.6" fill="#9E1C00">vs. 🟡 T1 Unlinked Dashboards</text>
+          <text x="584" y="207" text-anchor="middle" font-size="8.6" fill="#9E1C00">&amp; 🟡 T3 Unassisted Tool Drops</text>
+          <circle cx="583" cy="288" r="11" fill="#94A1FD" stroke="#fff" stroke-width="2"/>
+          <text x="583" y="292" text-anchor="middle" font-weight="700" font-size="10" fill="#fff">B</text>
+        </g>
+
+        <!-- Stock 3 -->
+        <g class="svg-node" onclick="inspectPert('lever-03')">
+          <rect x="629" y="230" width="205" height="118" rx="10" fill="#0F1115"/>
+          <text x="645" y="254" font-family="Alexandria, sans-serif" font-weight="700" font-size="9.6" fill="#19C572">STOCK 3 · ALIGNED DECISIONS</text>
+          <text x="645" y="274" font-family="Alexandria, sans-serif" font-weight="800" font-size="12.8" fill="#FFFFFF">Rapid Syllabus Diffs,</text>
+          <text x="645" y="291" font-family="Alexandria, sans-serif" font-weight="800" font-size="12.8" fill="#FFFFFF">Junior Role Redesign</text>
+          <text x="645" y="312" font-size="9.8" fill="#C4C9D4">&amp; Pre-Layoff State Stipend</text>
+          <text x="645" y="328" font-size="9.8" fill="#C4C9D4">Triggers (L2 + L3 + L4)</text>
+        </g>
+
+        <!-- Flow C Perturbations -->
+        <line x1="834" y1="288" x2="912" y2="288" stroke="#0F1115" stroke-width="3.5" marker-end="url(#arrow-black)"/>
+        <g class="svg-node" onclick="inspectPert('lever-05')">
+          <rect x="786" y="152" width="174" height="62" rx="6" fill="#FFF0ED" stroke="#FF2E00" stroke-width="1.5"/>
+          <text x="873" y="169" text-anchor="middle" font-family="Alexandria, sans-serif" font-weight="800" font-size="9.1" fill="#9E1C00">🔴 S2/S3 &amp; 🟡 T4 (0.14% PLEDGES)</text>
+          <text x="873" y="182" text-anchor="middle" font-size="8.6" fill="#23272F">Ad scrubbing fails without evals</text>
+          <text x="873" y="196" text-anchor="middle" font-family="Alexandria, sans-serif" font-weight="800" font-size="8.9" fill="#025E31">🟢 L5 WORK-SAMPLE + COMPACTS</text>
+          <text x="873" y="208" text-anchor="middle" font-size="8.5" fill="#025E31">Sectoral &amp; Joint-Trust Co-Design</text>
+          <circle cx="873" cy="288" r="11" fill="#FF2E00" stroke="#fff" stroke-width="2"/>
+          <text x="873" y="292" text-anchor="middle" font-weight="700" font-size="10" fill="#fff">C</text>
+        </g>
+
+        <!-- Stock 4 -->
+        <g class="svg-node" onclick="inspectPert('lever-05')">
+          <rect x="916" y="230" width="180" height="118" rx="10" fill="#02743D"/>
+          <text x="931" y="254" font-family="Alexandria, sans-serif" font-weight="700" font-size="9.6" fill="#A7F3D0">STOCK 4 · OUTCOME</text>
+          <text x="931" y="274" font-family="Alexandria, sans-serif" font-weight="800" font-size="12.8" fill="#FFFFFF">Resilient Careers &amp;</text>
+          <text x="931" y="291" font-family="Alexandria, sans-serif" font-weight="800" font-size="12.8" fill="#FFFFFF">Rebuilt Entry Ladders</text>
+          <text x="931" y="312" font-size="9.8" fill="#E6F9F0">AI-augmented apprenticeships,</text>
+          <text x="931" y="328" font-size="9.8" fill="#E6F9F0">verified skills &amp; regional mobility</text>
+        </g>
+
+        <!-- THRESHOLD GATES 0A, 0B, 0C PERTURBATIONS (Y = 382 to 468) -->
+        <!-- Gate 0a + Shock 04 + Lever 01 -->
+        <g class="svg-node" onclick="inspectPert('shock-04')">
+          <rect x="25" y="382" width="345" height="86" rx="8" fill="#FFF8F6" stroke="#FF2E00" stroke-width="1.5"/>
+          <text x="38" y="402" font-family="Alexandria, sans-serif" font-weight="800" font-size="9.9" fill="#9E1C00">
+            GATE 0A · 🔴 SHOCK 04 (WALLED GARDENS) vs. 🟢 LEVER 01
+          </text>
+          <text x="38" y="419" font-size="9.3" fill="#23272F">
+            Real-time AI task &amp; payroll telemetry locked in private lab/HRIS
+          </text>
+          <text x="38" y="434" font-size="9.3" fill="#23272F">
+            silos while 35+ states lack SOC occupation &amp; hours on UI filings.
+          </text>
+          <text x="38" y="450" font-size="9.3" fill="#025E31" font-weight="600">
+            🟢 Lever 01: Open Telemetry Commons + Enhanced Wage Records.
+          </text>
+        </g>
+
+        <!-- Gate 0b + Trap 03 + Lever 03 -->
+        <g class="svg-node" onclick="inspectPert('trap-03')">
+          <rect x="384" y="382" width="352" height="86" rx="8" fill="#F5ECFD" stroke="#5D5AB8" stroke-width="1.8"/>
+          <text x="397" y="402" font-family="Alexandria, sans-serif" font-weight="800" font-size="9.9" fill="#5D5AB8">
+            GATE 0B · 🟡 TRAP 03 (UNUSED STATE TOOLS) vs. 🟢 LEVER 03
+          </text>
+          <text x="397" y="419" font-size="9.3" fill="#9E1C00">
+            🟡 Trap 03: Dropping raw data subscriptions onto state LMI shops
+          </text>
+          <text x="397" y="434" font-size="9.3" fill="#23272F">
+            already gutted by a 40% WIG budget cut (Restuccia 2026 poll).
+          </text>
+          <text x="397" y="450" font-size="9.3" fill="#025E31" font-weight="600">
+            🟢 Lever 03: Turnkey Decision Appliances + Embedded State TA.
+          </text>
+        </g>
+
+        <!-- Gate 0c + Shock 02 + Lever 05 -->
+        <g class="svg-node" onclick="inspectPert('shock-02')">
+          <rect x="750" y="382" width="346" height="86" rx="8" fill="#EBF4FF" stroke="#006F97" stroke-width="1.8"/>
+          <text x="763" y="402" font-family="Alexandria, sans-serif" font-weight="800" font-size="9.9" fill="#005580">
+            GATE 0C · 🔴 S2 JUNIOR FREEZE vs. 🟢 L5 ADVANCE-NOTICE TRUSTS
+          </text>
+          <text x="763" y="419" font-size="9.3" fill="#9E1C00">
+            🔴 Shock 02: Firms cut junior learning roles (-13% ages 22–25)
+          </text>
+          <text x="763" y="434" font-size="9.3" fill="#23272F">
+            without triggering WARN/UI safety nets; capex tax bias persists.
+          </text>
+          <text x="763" y="450" font-size="9.3" fill="#025E31" font-weight="600">
+            🟢 Lever 05: Advance-Notice Compacts + Earn-and-Learn Stipends.
+          </text>
+        </g>
+
+        <!-- BOTTOM LOOPS: NEW LOOP R3 (HIRING FUNNEL DDOS) vs. AMPLIFIED LOOP R2 (REGIONAL BACKOFFICE COMPACTS) -->
+        <g class="svg-node" onclick="inspectPert('shock-03')">
+          <rect x="25" y="492" width="525" height="90" rx="8" fill="#FFF0ED" stroke="#FF2E00" stroke-width="2"/>
+          <text x="42" y="514" font-family="Alexandria, sans-serif" font-weight="800" font-size="10.8" fill="#9E1C00">
+            🔴 NEW REINFORCING LOOP R3 (SHOCK 03) · THE "AI HIRING FUNNEL DDoS &amp; GHOST-JOB SPIRAL"
+          </text>
+          <text x="42" y="532" font-size="9.6" fill="#23272F">
+            Candidates use AI bots to mass-apply → employers flooded by 3×–10× resumes → HR deploys opaque
+          </text>
+          <text x="42" y="547" font-size="9.6" fill="#23272F">
+            AI filters, ghost jobs &amp; degree proxies → scraped job-posting feeds (ToC 03) fill with synthetic noise
+          </text>
+          <text x="42" y="562" font-size="9.6" fill="#9E1C00" font-weight="600">
+            while corporate degree pledges stall at 0.14% net hiring shift (BGI / HBS Feb 2024; Revelio 2026).
+          </text>
+        </g>
+
+        <g class="svg-node" onclick="inspectPert('shock-05')">
+          <rect x="568" y="492" width="528" height="90" rx="8" fill="#E6F9F0" stroke="#02743D" stroke-width="2"/>
+          <text x="585" y="514" font-family="Alexandria, sans-serif" font-weight="800" font-size="10.8" fill="#025E31">
+            🔴 SHOCK 05 vs. 🟢 LEVER 03/05 · REGIONAL BACK-OFFICE HUBS &amp; SECTORAL COMPACTS (LOOP R2)
+          </text>
+          <text x="585" y="532" font-size="9.6" fill="#23272F">
+            AI hits regional commuting zones dependent on clerical, call-center, claims &amp; IT support roles.
+          </text>
+          <text x="585" y="547" font-size="9.6" fill="#23272F">
+            Pairing Sectoral Task Telemetry (Layer 01) with Regional Commuting-Zone Compacts (Layer 02:
+          </text>
+          <text x="585" y="562" font-size="9.6" fill="#025E31" font-weight="600">
+            O@W + Brookings + WorkAdvance/Joint Trusts) triggers pre-layoff role redesign &amp; mobility.
+          </text>
+        </g>
+
+        <!-- BOTTOM SUMMARY STRIP: THE WINNING 3-LAYER ARCHITECTURE -->
+        <g class="svg-node" onclick="inspectPert('lever-03')">
+          <rect x="25" y="602" width="1071" height="54" rx="8" fill="#0F1115"/>
+          <text x="560" y="625" text-anchor="middle" font-family="Alexandria, sans-serif" font-weight="800" font-size="11.3" fill="#19C572">
+            THE STEP 2 WINNING ARCHITECTURE: PUBLIC TELEMETRY SPINE (L1) + 4 DECISION APPLIANCES (L2+L3+L4) + SECTORAL/JOINT-TRUST COMPACTS (L5)
+          </text>
+          <text x="560" y="643" text-anchor="middle" font-size="9.9" fill="#FFFFFF">
+            (1) Open Frontier Task + Payroll + Enhanced Wage Record Spine [L1] → (2) AI Syllabus Diffs &amp; Forecasting [L2+L4] → (3) 4 End-User Appliances [L3] → (4) Verified Hiring &amp; Advance-Notice Compacts [L5]
+          </text>
+        </g>
+      </svg>
+
+      <!-- Live Inspector Banner -->
+      <div class="inspector-banner" id="pert-inspector">
+        <div>
+          <div class="ins-kicker" id="pert-kicker">Interactive Perturbation Inspector · Click Any Badge or Box in the Diagram Above</div>
+          <h4 id="pert-title">🔴 Shock 02: The "Silent Entry-Level Ladder Collapse" &amp; On-the-Job Learning Erosion (Hits Stock 1, Flow C &amp; Gate 0c)</h4>
+          <p id="pert-body">
+            <strong>Mechanism &amp; Evidence:</strong> Unlike factory automation that triggered visible plant closures and WARN notices, LLMs absorb the codified, routine cognitive tasks (debugging boilerplate code, first-draft memos, tier-1 support) that historically justified paying entry-level workers while they learned tacit judgment on the job. Using monthly ADP payroll records across 25M+ workers, <strong>Stanford Digital Economy Lab (Brynjolfsson, Chandar &amp; Chen 2025–2026, <em>"Canaries in the Coal Mine?"</em>)</strong> proved that early-career workers aged 22–25 in high-AI-exposed roles suffered a <strong>~13% relative employment decline</strong> from peak while age 30+ headcount in the same firms held steady or grew.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 02: AI-ERA TRUSTED INSTITUTION SPINE -->
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>The AI-Era Trusted Institution Spine (4 Categories)</h2></div>
+    <p class="lede">
+      To prevent Step 2 from being captured by commercial HR-tech hype or alarmist clickbait, we anchor every positive lever, negative shock, and false-efficiency trap in four categories of empirical 2023–2026 evaluators.
+    </p>
+
+    <div class="spine-grid">
+      <div class="spine-card">
+        <span class="cat-tag">Category 01 · First-Party Frontier Lab Task Telemetry &amp; Exposure Evaluators</span>
+        <h3>Anthropic Economic Index &amp; OpenAI / MIT / NBER</h3>
+        <ul>
+          <li><strong><a href="https://www.anthropic.com/economic-index" target="_blank">Anthropic Economic Index</a> (Handa, Tamkin, McCain et al. 2025–2026):</strong> Maps millions of anonymized Claude conversations to O*NET tasks via privacy-preserving Clio classifiers—proving real usage splits <strong>57% augmentation vs. 43% automation</strong> and mutates subtasks inside surviving roles.</li>
+          <li><strong><a href="https://www.nber.org/papers/w32487" target="_blank">MIT / NBER &amp; Copenhagen</a> (Acemoglu 2024; Humlum &amp; Vestergaard 2024/2025 vs. Eloundou et al. 2023):</strong> Demonstrates why theoretical LLM exposure scores (<em>"80% of workers exposed"</em>) repeat the 2013 Frey &amp; Osborne fallacy without firm-adoption and workflow friction data.</li>
+        </ul>
+      </div>
+
+      <div class="spine-card c2">
+        <span class="cat-tag">Category 02 · High-Frequency Payroll, HRIS &amp; Hiring-Funnel Auditors</span>
+        <h3>Stanford DEL + ADP Payroll &amp; BGI / HBS / Revelio Labs</h3>
+        <ul>
+          <li><strong><a href="https://digitaleconomy.stanford.edu/" target="_blank">Stanford Digital Economy Lab &amp; ADP Research Institute</a> (Brynjolfsson, Chandar &amp; Chen 2025–2026, <em>"Canaries in the Coal Mine?"</em>):</strong> Monthly payroll telemetry across 25M+ workers documenting the <strong>~13% relative employment drop for ages 22–25</strong> in AI-exposed occupations while age 30+ workers hold steady.</li>
+          <li><strong><a href="https://www.burningglassinstitute.org/research/skills-based-hiring-the-long-road-from-pronouncements-to-practice" target="_blank">Burning Glass Institute (BGI), Harvard Business School &amp; Revelio Labs</a> (2024–2026):</strong> Audited 77M hires to prove corporate degree-removal pledges shifted net non-degreed hiring by just <strong>0.14%</strong>, while tracking the AI resume-spam vs. ATS-filter spiral (<strong>Loop R3</strong>).</li>
+        </ul>
+      </div>
+
+      <div class="spine-card c3">
+        <span class="cat-tag">Category 03 · Regional Commuting-Zone, State Admin Enclave &amp; STARs Labs</span>
+        <h3>Brookings Metro + Opportunity@Work &amp; Coleridge / RIPL / JEDx</h3>
+        <ul>
+          <li><strong><a href="https://www.brookings.edu/program/brookings-metro/" target="_blank">Brookings Metro</a> (Parilla, Muro et al.), <a href="https://opportunityatwork.org/" target="_blank">Opportunity@Work</a> &amp; Harvard Growth Lab:</strong> Bridges Sectoral task mutation (Layer 01) with Regional commuting-zone transition compacts (Layer 02) for 70M+ STARs ($8.5M OAI Working Group pitch).</li>
+          <li><strong><a href="https://coleridgeinitiative.org/" target="_blank">Coleridge Initiative (ADRF)</a>, <a href="https://www.ripl.org/" target="_blank">RIPL</a>, NASWA &amp; U.S. Chamber (JEDx):</strong> Expands State UI <strong>Enhanced Wage Records</strong> (occupation + hours) and embeds AI syllabus/career translation inside state cloud enclaves.</li>
+        </ul>
+      </div>
+
+      <div class="spine-card c4">
+        <span class="cat-tag">Category 04 · Philanthropic Field Coordinators &amp; Forecasting Testbeds</span>
+        <h3>Opportunity AI Working Group, Gates / RAISE US &amp; Renaissance + Metaculus</h3>
+        <ul>
+          <li><strong><a href="https://opportunityai.org/" target="_blank">Opportunity AI Labor Market Data WG</a> (Aug 2026), Gates Frontier Economic Index &amp; RAISE US (LENS):</strong> Field diagnostics from Matt Zieger, Dan Restuccia, Blair Fischer, Lobna Rava &amp; Sarah exposing the <em>"$4M unused index"</em> trap (Trap 01) and state LMI capacity deficit (Trap 03).</li>
+          <li><strong><a href="https://www.renaissancephilanthropy.org/" target="_blank">Renaissance Philanthropy + Metaculus</a> (Justin Heck) &amp; J-PAL:</strong> Continuous calibrated human+AI probabilistic forecasting tournaments wired to regional workforce boards.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 03: THE 14 AI PERTURBATIONS CATALOG -->
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>The 14 AI Perturbations: 5 Shocks, 5 Levers &amp; 4 Traps</h2></div>
+    <p class="lede">
+      Every perturbation below is bound to its specific Donella Meadows nodes from Step 1 and graded by its mechanism, 2023–2026 empirical evidence, and boundary conditions. Use the filter buttons to isolate Shocks, Levers, or Traps.
+    </p>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterPerts('all', this)">All 14 Perturbations</button>
+      <button class="filter-btn" onclick="filterPerts('shock', this)">🔴 5 Negative AI Shocks (S1–S5)</button>
+      <button class="filter-btn" onclick="filterPerts('lever', this)">🟢 5 Positive AI Levers (L1–L5)</button>
+      <button class="filter-btn" onclick="filterPerts('trap', this)">🟡 4 False-Efficiency Traps (T1–T4)</button>
+    </div>
+
+    <div class="pert-grid" id="pert-grid">
+
+      <!-- SHOCK 01 -->
+      <div class="pert-card shock" data-kind="shock">
+        <div class="pert-head">
+          <div class="pert-title-wrap">
+            <span class="pert-code code-shock">Shock 01</span>
+            <h3>Sub-12-Month Inside-the-Firm Task Mutation Velocity vs. Multi-Year Survey Lag ("The Sensory Blackout")</h3>
+            <span class="pert-target">→ Hits Stock 1 + Flow A (Knowledge Gap 1) + Balancing Loop B1</span>
+          </div>
+          <span class="badge b-shock">🔴 Negative AI Shock</span>
+        </div>
+        <div class="pert-body">
+          <div class="pert-col">
+            <h5>System Mechanism</h5>
+            <p>Pre-AI computerization mutated workplace tasks over 10–15 year cycles; generative and agentic AI mutate task bundles <em>inside surviving occupations</em> every <strong>6 to 18 months</strong> (shifting from chat prompting in 2023 to coding/writing co-pilots in 2024 to MCP tool-use and multi-agent workflows in 2025–2026). Because this mutation occurs inside firms at the subtask level (widening <strong>Knowledge Gap 1</strong>) while 6-digit SOC employment totals remain temporarily flat, 2–5 year BLS/O*NET survey cycles and 12–36 month college curriculum approval rules (<strong>Balancing Loop B1</strong>) suffer a sensory blackout—training students for routine cognitive tasks that AI just absorbed.</p>
+          </div>
+          <div class="pert-col">
+            <h5>Empirical Evidence &amp; Field Signals</h5>
+            <p><strong>Anthropic Economic Index (Handa et al. 2025–2026):</strong> Millions of Claude conversations mapped to O*NET tasks prove real usage splits <strong>57% augmentation vs. 43% automation</strong> across shifting subtasks inside occupations. <strong>Audrey Michael (Opportunity@Work, Aug 2026 OAI WG):</strong> <em>"Every conversation in our working group starts with tasks rather than jobs—how tasks are changing, what new tasks are entering, and how the bundle is shifting."</em></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SHOCK 02 -->
+      <div class="pert-card shock" data-kind="shock">
+        <div class="pert-head">
+          <div class="pert-title-wrap">
+            <span class="pert-code code-shock">Shock 02</span>
+            <h3>The "Silent Entry-Level Ladder Collapse" &amp; On-the-Job Learning Erosion ("Canaries in the Coal Mine")</h3>
+            <span class="pert-target">→ Hits Stock 1 + Flow C + Gate 0c (Worker Cushion &amp; Firm Incentives)</span>
+          </div>
+          <span class="badge b-shock">🔴 Negative AI Shock</span>
+        </div>
+        <div class="pert-body">
+          <div class="pert-col">
+            <h5>System Mechanism</h5>
+            <p>Unlike industrial automation that triggered visible plant closures and WARN notices, LLMs absorb the <strong>codified, routine cognitive subtasks</strong> (debugging boilerplate code, drafting routine memos, tier-1 customer triage, junior data pulls) that historically justified paying entry-level workers while they absorbed tacit domain judgment alongside senior staff. Firms respond not with mass layoffs, but by quietly freezing junior/gateway hiring while retaining senior staff—sawing off the bottom rungs of the career ladder completely invisible to unemployment insurance claims or WARN trackers.</p>
+          </div>
+          <div class="pert-col">
+            <h5>Empirical Evidence &amp; Field Signals</h5>
+            <p><strong>Stanford Digital Economy Lab + ADP Research Institute (Brynjolfsson, Chandar &amp; Chen 2025–2026, <em>"Canaries in the Coal Mine?"</em>):</strong> High-frequency payroll telemetry across 25M+ workers shows early-career workers (<strong>aged 22–25</strong>) in top AI-exposed occupations suffered a <strong>~13% relative employment decline</strong> from peak, while employment for experienced workers (aged 30+) in the exact same occupations and firms held steady or grew. <strong>OAI Bio Book Thesis 3:</strong> 12 member funders prioritizing the Entry-Level Ladder crisis.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SHOCK 03 -->
+      <div class="pert-card shock" data-kind="shock">
+        <div class="pert-head">
+          <div class="pert-title-wrap">
+            <span class="pert-code code-shock">Shock 03</span>
+            <h3>The Zero-Sum "AI Hiring Funnel DDoS &amp; Ghost-Job Spiral" (New Reinforcing Loop R3)</h3>
+            <span class="pert-target">→ Hits Flow A + Flow C + Loop R1 (Creates New System Trap R3)</span>
+          </div>
+          <span class="badge b-shock">🔴 Negative AI Shock (New Loop R3)</span>
+        </div>
+        <div class="pert-body">
+          <div class="pert-col">
+            <h5>System Mechanism</h5>
+            <p>Generative AI triggers a destructive tragedy-of-the-commons arms race across the hiring boundary (<strong>New Reinforcing Loop R3</strong>): job seekers use AI auto-apply bots to blast 100–500 tailored resumes per week → employers get flooded by 3×–10× applicant volume → HR departments deploy opaque AI resume-screeners, leave evergreen "ghost jobs" open, or retreat to elite degree proxies and warm referrals → scraped online job postings and resume feeds (<strong>ToC 03</strong>) fill with synthetic AI noise on both sides, locking out non-degreed STARs even harder.</p>
+          </div>
+          <div class="pert-col">
+            <h5>Empirical Evidence &amp; Field Signals</h5>
+            <p><strong>Burning Glass Institute &amp; Harvard Business School (Sigelman, Fuller &amp; Martin, Feb 2024):</strong> Audited 77M hires and proved that corporate pledges to drop degree text from job postings shifted net economy-wide non-degreed hiring by just <strong>0.14%</strong> (45% of firms changed behavior "in name only"). <strong>Revelio Labs &amp; BGI (2025–2026):</strong> Document rising ghost-job ratios and AI applicant-screening gridlock.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SHOCK 04 -->
+      <div class="pert-card shock" data-kind="shock">
+        <div class="pert-head">
+          <div class="pert-title-wrap">
+            <span class="pert-code code-shock">Shock 04</span>
+            <h3>Proprietary Telemetry Enclosure &amp; Commercial "AI-Wash" SaaS Extraction</h3>
+            <span class="pert-target">→ Hits Gate 0a (Statistical Plumbing) + Gate 0b (Institutional Capacity) + Flow A</span>
+          </div>
+          <span class="badge b-shock">🔴 Negative AI Shock</span>
+        </div>
+        <div class="pert-body">
+          <div class="pert-col">
+            <h5>System Mechanism</h5>
+            <p>The highest-velocity signals of how AI is changing work sit inside private corporate walled gardens: frontier AI labs (Anthropic, OpenAI, Microsoft), private payroll/HRIS giants (ADP, Workday, Gusto), and commercial talent graphs (LinkedIn, Lightcast, Revelio). Meanwhile, commercial vendors pitch cash-strapped state LMI offices and community colleges $50k–$250k/yr "AI Skills Taxonomy" SaaS subscriptions that merely wrap noisy scraped job ads in an LLM chat interface—compounding Gate 0b starvation without solving Flow B translation.</p>
+          </div>
+          <div class="pert-col">
+            <h5>Empirical Evidence &amp; Field Signals</h5>
+            <p><strong>Dan Restuccia (Gates Foundation, Aug 2026 OAI WG):</strong> State LMI poll revealed states already hold commercial data subscriptions they lack staff capacity to use. <strong>Blair Fischer (BGI) &amp; Lobna Rava (Schmidt Futures, OAI WG):</strong> Warned that proprietary enclosure of labor telemetry will price out public agencies unless anchored in an open public data commons.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SHOCK 05 -->
+      <div class="pert-card shock" data-kind="shock">
+        <div class="pert-head">
+          <div class="pert-title-wrap">
+            <span class="pert-code code-shock">Shock 05</span>
+            <h3>Localized Commuting-Zone Back-Office &amp; Administrative Scarring (Amplified Loop R2)</h3>
+            <span class="pert-target">→ Hits Reinforcing Loop R2 + Gate 0c + Flow C (Layer 02 Commuting Zones)</span>
+          </div>
+          <span class="badge b-shock">🔴 Negative AI Shock</span>
+        </div>
+        <div class="pert-body">
+          <div class="pert-col">
+            <h5>System Mechanism</h5>
+            <p>Whereas the 2000s <em>China Shock</em> devastated manufacturing counties in the Midwest and South, generative AI concentrates task compression in regional commuting zones heavily reliant on <strong>back-office clerical support, call centers, insurance/medical claims processing, and routine IT services</strong>—roles that serve as the primary middle-wage ladder for non-degreed women and STARs. Because &gt;70% of workers transition within their home county (<strong>Layer 02</strong>), waiting for post-layoff UI/WIOA triggers risks 10-year regional wage scarring.</p>
+          </div>
+          <div class="pert-col">
+            <h5>Empirical Evidence &amp; Field Signals</h5>
+            <p><strong>Joe Parilla (Brookings Metro, Aug 2026 OAI WG):</strong> <em>"Every person lives in a regional economy; regional institutions need granular local intelligence to coordinate employer and educator action."</em> <strong>Brookings Metro &amp; Upjohn (2024–2026):</strong> Commuting-zone AI exposure and local absorption audits.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEVER 01 -->
+      <div class="pert-card lever" data-kind="lever">
+        <div class="pert-head">
+          <div class="pert-title-wrap">
+            <span class="pert-code code-lever">Lever 01</span>
+            <h3>First-Party Frontier AI Task Telemetry + High-Frequency Payroll &amp; Enhanced Wage Record Spine ("The Inside-the-Firm Microscope")</h3>
+            <span class="pert-target">→ Unlocks Gate 0a + Flow A + Closes Knowledge Gap 1 (ToC 01 + ToC 07 Catalyzed)</span>
+          </div>
+          <span class="badge b-lever">🟢 Positive AI Lever (Layer 03 Commons Spine)</span>
+        </div>
+        <div class="pert-body">
+          <div class="pert-col">
+            <h5>System Mechanism</h5>
+            <p>Closes <strong>Knowledge Gap 1 (Inside-the-Firm Task Opacity)</strong> by fusing three complementary data streams into an open public-good schema (<strong>Layer 03</strong>): (1) <strong>Privacy-preserving first-party frontier AI task telemetry</strong> (modeled on the <em>Anthropic Economic Index’s</em> Clio pipeline mapping millions of real prompts to O*NET tasks to track 57% augmentation vs. 43% automation by occupation), (2) <strong>High-frequency private payroll/HRIS aggregates</strong> (Stanford DEL + ADP / Workday tracking real-time junior vs. senior headcount by role and metro), and (3) <strong>Upgraded State UI Enhanced Wage Records</strong> (adding SOC occupation, hours worked, and work location via NASWA/JEDx) benchmarked against BLS/Census denominators.</p>
+          </div>
+          <div class="pert-col">
+            <h5>Boundary Conditions &amp; Evidence</h5>
+            <p><strong>Anthropic Economic Index (2025–2026); Stanford DEL + ADP (2025–2026); Gates Frontier Economic Index &amp; RAISE US (LENS):</strong> Must be published as an open, differential-privacy civic commons and calibrated against representative federal survey denominators (<strong>ToC 01</strong>) so platform selection bias does not skew non-digital or rural occupations.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEVER 02 -->
+      <div class="pert-card lever" data-kind="lever">
+        <div class="pert-head">
+          <div class="pert-title-wrap">
+            <span class="pert-code code-lever">Lever 02</span>
+            <h3>AI-Powered Unstructured Syllabus, Transcript &amp; Work-Artifact Skill Inference ("Zero-Lag Supply Mapping")</h3>
+            <span class="pert-target">→ Unlocks Flow A + Flow B + Compresses Balancing Loop B1 Delay</span>
+          </div>
+          <span class="badge b-lever">🟢 Positive AI Lever</span>
+        </div>
+        <div class="pert-body">
+          <div class="pert-col">
+            <h5>System Mechanism</h5>
+            <p>Pre-AI, mapping what skills community colleges actually taught or what tasks workers actually performed required multi-year manual taxonomy tagging (<em>Credential Engine</em> / O*NET questionnaires). LLMs and semantic embeddings can now ingest unstructured college course syllabi, training curricula, student transcripts, and worker project artifacts across a state SLDS/UI cloud enclave in hours—automatically detecting where local course syllabi lag shifting employer task bundles (<strong>Lever 01</strong>) and generating modular syllabus updates.</p>
+          </div>
+          <div class="pert-col">
+            <h5>Boundary Conditions &amp; Evidence</h5>
+            <p><strong>Coleridge Initiative ADRF &amp; RIPL state cloud enclaves; Credential Engine AI schema mapping; CCRC Guided Pathways:</strong> Must be wired directly into community college curriculum-approval and state ETPL workflows (<strong>Lever 03</strong>) rather than published as a standalone lookup website.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEVER 03 -->
+      <div class="pert-card lever" data-kind="lever">
+        <div class="pert-head">
+          <div class="pert-title-wrap">
+            <span class="pert-code code-lever">Lever 03</span>
+            <h3>Decision-Coupled AI Translation Appliances Wired into the 4 Named End-Users (Paradigm B Unlock)</h3>
+            <span class="pert-target">→ Unlocks Flow B + Gate 0b + Closes Knowledge Gap 2 (ToC 07 + ToC 08 Catalyzed)</span>
+          </div>
+          <span class="badge b-lever">🟢 Positive AI Lever (OAI WG Core Consensus)</span>
+        </div>
+        <div class="pert-body">
+          <div class="pert-col">
+            <h5>System Mechanism</h5>
+            <p>Directly solves the <strong>Flow B "Build-It-and-They-Will-Come" chasm</strong> and <strong>Gate 0b analyst shortage</strong> by packaging linked task/wage telemetry into <strong>4 Turnkey Decision Appliances</strong> built backwards from mandatory institutional decisions:
+            <br><strong>(1) Colleges &amp; Workforce Boards (DM 1):</strong> Automated WIOA ETPL / Perkins funding-approval auditors and community college syllabus-update co-pilots;
+            <br><strong>(2) Regional Employers &amp; SMEs (DM 2):</strong> AI Entry-Level Role &amp; Apprenticeship Co-Designers showing firms how to re-bundle junior learning tasks with AI rather than freezing entry hiring (countering <strong>Shock 02</strong>);
+            <br><strong>(3) State Policymakers (DM 3):</strong> Commuting-zone early-warning triggers that flag local back-office task compression 6–12 months pre-layoff to target rapid-response stipends;
+            <br><strong>(4) Workers &amp; Unions (DM 4):</strong> Symmetric task-shift radar and verified skill-bridge navigators showing high-ROI adjacent skill pivots in the worker’s county.</p>
+          </div>
+          <div class="pert-col">
+            <h5>Boundary Conditions &amp; Evidence</h5>
+            <p><strong>Matt Zieger (GitLab Foundation, Aug 2026 OAI WG):</strong> <em>"Start with who the buyer is and what decision they will make differently."</em> <strong>Dan Restuccia (Gates Foundation) &amp; Opportunity@Work + Brookings Metro ($8.5M regional pitch):</strong> Every appliance must name its institutional buyer upfront and include funded implementation TA at Gate 0b.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEVER 04 -->
+      <div class="pert-card lever" data-kind="lever">
+        <div class="pert-head">
+          <div class="pert-title-wrap">
+            <span class="pert-code code-lever">Lever 04</span>
+            <h3>Continuous Probabilistic Forecasting Tournaments &amp; Sectoral Task Sandboxes ("Calibrated Foresight")</h3>
+            <span class="pert-target">→ Unlocks Flow A + Flow B + Loop B1 (Upgrades Pre-AI ToC 04)</span>
+          </div>
+          <span class="badge b-lever">🟢 Positive AI Lever</span>
+        </div>
+        <div class="pert-body">
+          <div class="pert-col">
+            <h5>System Mechanism</h5>
+            <p>Replaces static, alarmist one-off "Automation Exposure" papers (<strong>ToC 04: Frey &amp; Osborne 2013; Eloundou et al. 2023</strong>) and linear 10-year BLS extrapolations (<strong>ToC 01</strong>) with continuous, calibrated human+AI probabilistic forecasting tournaments and sectoral task sandboxes (<strong>Renaissance Philanthropy + Metaculus Labor Automation Forecasting Hub</strong>). Combines frontier capability benchmarks with regional payroll/task telemetry to generate quarterly updated, scored probability distributions on concrete 12–36 month occupational task inflections.</p>
+          </div>
+          <div class="pert-col">
+            <h5>Boundary Conditions &amp; Evidence</h5>
+            <p><strong>Justin Heck (Renaissance Philanthropy, Aug 2026 OAI WG):</strong> Forecasting questions must be co-scoped with state workforce boards, community colleges, and sectoral intermediaries so predictions resolve on operational horizons (12–36 mos) rather than abstract 2045 AGI timelines.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEVER 05 -->
+      <div class="pert-card lever" data-kind="lever">
+        <div class="pert-head">
+          <div class="pert-title-wrap">
+            <span class="pert-code code-lever">Lever 05</span>
+            <h3>AI-Verified Work-Sample Assessments + Modernized Advance-Notice Sectoral &amp; Joint-Trust Compacts</h3>
+            <span class="pert-target">→ Unlocks Flow C + Gate 0c + Rewires Loops R1, R2 &amp; R3 (Scales ToC 08)</span>
+          </div>
+          <span class="badge b-lever">🟢 Positive AI Lever (Execution Engine)</span>
+        </div>
+        <div class="pert-body">
+          <div class="pert-col">
+            <h5>System Mechanism</h5>
+            <p>Breaks the <strong>Flow C execution wall</strong> and neutralizes the <strong>Loop R3 AI hiring-funnel DDoS</strong> through two coupled mechanisms:
+            <br><strong>(1) AI-Graded Simulation &amp; Work-Sample Verification:</strong> Replaces easily spammed resumes and 4-year degree proxies (Loop R1) with 30-minute interactive task simulations and employer-validated skill credentials—giving hiring managers the verification tool whose absence caused pre-2024 corporate degree pledges to stall at a <strong>0.14% net hiring shift</strong>;
+            <br><strong>(2) AI-Accelerated Sectoral &amp; Joint-Trust Co-Governance (ToC 08 Catalyzed):</strong> Pairs <em>WorkAdvance / Project QUEST</em> sectoral intermediaries and <em>Kaiser-SEIU / Culinary Academy</em>-style Joint Training Trusts with contractual/compact AI deployment advance notice, AI-assisted rapid curriculum co-design (cutting $6k–$15k coordination costs by 40–60%), and earn-and-learn stipends (Gate 0c).</p>
+          </div>
+          <div class="pert-col">
+            <h5>Boundary Conditions &amp; Evidence</h5>
+            <p><strong>BGI/HBS Feb 2024 Skills-Based Hiring study (77M hires); WorkAdvance &amp; Project QUEST RCT canon; Kaiser Permanente / SEIU UHW-West &amp; Culinary Academy advance-notice joint-trust canon:</strong> Assessments must be backed by employer hiring compacts or joint trusts so verification guarantees interviews or wage steps.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRAP 01 -->
+      <div class="pert-card trap" data-kind="trap">
+        <div class="pert-head">
+          <div class="pert-title-wrap">
+            <span class="pert-code code-trap">Trap 01</span>
+            <h3>The "$4M AI Exposure Index &amp; Unlinked Public Dashboard" Shelfware Complex</h3>
+            <span class="pert-target">→ Violates Diagnostic Rule 01 · Traps Capital in Stock 2 ("Data Shelfware")</span>
+          </div>
+          <span class="badge b-trap">🟡 False-Efficiency Trap</span>
+        </div>
+        <div class="pert-body">
+          <div class="pert-col">
+            <h5>Why It Tempts Funders</h5>
+            <p>Generates splashy media headlines (<em>"X% of jobs exposed to AI!"</em>), interactive maps for foundation board decks, and a tangible website deliverable in 6–12 months.</p>
+          </div>
+          <div class="pert-col">
+            <h5>Why It Fails (Pre-AI Canon + 2026 OAI WG Proof)</h5>
+            <p>Digitizes Pre-AI <strong>ToC 02 (standalone scorecards: Hurwitz &amp; Smith 2018 2.4% shift; Baker et al. 2018 null major switch)</strong> and <strong>ToC 04 (Frey &amp; Osborne 2013 paper exposure)</strong>. As <strong>Matt Zieger (GitLab Foundation)</strong> warned the OAI Working Group in August 2026: <em>"Every time we start a conversation on labor data, people talk about cool things we could build—and then nobody uses them. I watched a funder spend $4 million building a data index that had no end user."</em></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRAP 02 -->
+      <div class="pert-card trap" data-kind="trap">
+        <div class="pert-head">
+          <div class="pert-title-wrap">
+            <span class="pert-code code-trap">Trap 02</span>
+            <h3>LLM Wrappers Over Scraped Online Job Postings Sold as "Real-Time AI Task Intelligence"</h3>
+            <span class="pert-target">→ Violates Diagnostic Rule 01 · Amplifies Loop R1 &amp; Loop R3 Signal Distortion</span>
+          </div>
+          <span class="badge b-trap">🟡 False-Efficiency Trap</span>
+        </div>
+        <div class="pert-body">
+          <div class="pert-col">
+            <h5>Why It Tempts Funders</h5>
+            <p>Cheap and fast for commercial SaaS startups to build—scrape online job boards, run an LLM prompt to extract "emerging AI skills," and sell dashboards to community colleges and workforce boards.</p>
+          </div>
+          <div class="pert-col">
+            <h5>Why It Fails (Pre-AI Canon + 2026 OAI WG Proof)</h5>
+            <p>Digitizes Pre-AI <strong>ToC 03</strong> while blind to <strong>Shock 01 (inside-the-firm task mutation)</strong> and <strong>Shock 03 (Loop R3 hiring-funnel DDoS)</strong>. Online job ads were already distorted by 60–70% degree inflation (Fuller &amp; Raman 2017); in 2025–2026, ghost jobs and synthetic AI job descriptions make scraped postings a noisy lagging proxy that completely misses silent entry-level hiring freezes (Shock 02).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRAP 03 -->
+      <div class="pert-card trap" data-kind="trap">
+        <div class="pert-head">
+          <div class="pert-title-wrap">
+            <span class="pert-code code-trap">Trap 03</span>
+            <h3>Unassisted Data Subscriptions &amp; Portal Drops to Capacity-Starved State LMI Agencies &amp; Colleges</h3>
+            <span class="pert-target">→ Violates Diagnostic Rule 02 · Hits the Gate 0b Absorptive Capacity Wall</span>
+          </div>
+          <span class="badge b-trap">🟡 False-Efficiency Trap</span>
+        </div>
+        <div class="pert-body">
+          <div class="pert-col">
+            <h5>Why It Tempts Funders</h5>
+            <p>Vendors and foundations can announce they "equipped 25 states or 100 community colleges with advanced AI labor market data licenses" at a predictable grant cost.</p>
+          </div>
+          <div class="pert-col">
+            <h5>Why It Fails (Pre-AI Canon + 2026 OAI WG Proof)</h5>
+            <p>Violates <strong>Gate 0b</strong> (where a ~40% two-decade real cut in federal Workforce Information Grants left state LMI offices in survival compliance mode and colleges face 12–36 month governance lags). As <strong>Dan Restuccia (Gates Foundation)</strong> reported from his 2026 state LMI poll: <em>"Almost all of them have access to data tools they are not using because they lack the capacity and know-how to integrate them into decision-making."</em></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRAP 04 -->
+      <div class="pert-card trap" data-kind="trap">
+        <div class="pert-head">
+          <div class="pert-title-wrap">
+            <span class="pert-code code-trap">Trap 04</span>
+            <h3>Corporate "AI Skills Taxonomies &amp; Degree-Drop Pledges" Without Verification or Entry-Role Redesign</h3>
+            <span class="pert-target">→ Violates Diagnostic Rule 03 · Repeats the 0.14% Pledge Stall at Flow C</span>
+          </div>
+          <span class="badge b-trap">🟡 False-Efficiency Trap</span>
+        </div>
+        <div class="pert-body">
+          <div class="pert-col">
+            <h5>Why It Tempts Funders</h5>
+            <p>Convening CEOs to sign "AI-Era Skills-First Pledges" or funding another universal skills ontology feels like macro systems change without the friction of changing firm operations.</p>
+          </div>
+          <div class="pert-col">
+            <h5>Why It Fails (Pre-AI Canon + 2024 BGI/HBS Proof)</h5>
+            <p>Empirically falsified by the landmark <strong>Feb 2024 BGI/HBS audit of 77M hires (Sigelman, Fuller &amp; Martin 2024)</strong>: removing degree text from job postings produced only a <strong>0.14% net economy-wide increase in non-degreed hiring</strong> because 45% of pledging firms changed behavior "in name only." Without verified work-sample assessments (Lever 05) and redesigned entry-level apprenticeship ladders (countering Shock 02), hiring managers default right back to pedigrees and ATS filters.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 04: BEFORE VS AFTER AI ON THE 8 PRE-AI TOCS -->
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>How AI Perturbs the 8 Pre-AI Theories of Change</h2></div>
+    <p class="lede">
+      Comparing the pre-2023 evidence grade of each theory of change against its post-2023 AI perturbation reveals where AI unlocks breakthrough telemetry and decision speed vs. where it merely digitizes a pre-AI failure mode.
+    </p>
+
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Theory of Change (Step 1 Baseline)</th>
+            <th>Delivery Paradigm</th>
+            <th>Pre-2023 Evidence Grade</th>
+            <th>Post-AI Perturbation Status</th>
+            <th>Structural Shift in the AI Era (2023–2026)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>ToC 01: Periodic Federal Surveys, 10-Yr Projections &amp; O*NET</strong></td>
+            <td>Paradigm A (Macro Spine)</td>
+            <td><span class="badge b-trap">Moderate Baseline</span></td>
+            <td><strong>Outpaced Alone (Shock 01) → Must Fuse with Lever 01</strong></td>
+            <td>Still the irreplaceable representative denominator, but 2–5 yr survey cycles miss 6-month subtask mutation; must fuse with frontier AI task telemetry (Anthropic Index) and high-frequency payroll (ADP).</td>
+          </tr>
+          <tr>
+            <td><strong>ToC 02: "Build-It-and-They-Will-Come" Public Dashboards &amp; Registries</strong></td>
+            <td>Paradigm A (Supply Transparency)</td>
+            <td><span class="badge b-shock">Failed Alone</span></td>
+            <td><strong>Amplified Trap (Trap 01: The "$4M Unused Index")</strong></td>
+            <td>Replicates the 2.4% College Scorecard / null CC major-switch failure: standalone AI exposure websites without a named institutional buyer and embedded workflow become expensive shelfware (Matt Zieger, OAI WG).</td>
+          </tr>
+          <tr>
+            <td><strong>ToC 03: Scraped Online Job Postings &amp; Resumes (RT-LMI 1.0)</strong></td>
+            <td>Commercial SaaS Boundary</td>
+            <td><span class="badge b-trap">Contested</span></td>
+            <td><strong>Degraded by Loop R3 Hiring DDoS (Shock 03 / Trap 02)</strong></td>
+            <td>Already distorted by 60–70% degree inflation (Fuller &amp; Raman 2017); now further corrupted by AI auto-apply spam, defensive ATS filters, ghost jobs, and inability to detect silent junior hiring freezes (Shock 02).</td>
+          </tr>
+          <tr>
+            <td><strong>ToC 04: Top-Down "Task-Automation Exposure" Scoring Models</strong></td>
+            <td>Paradigm A (Macro Forecasting)</td>
+            <td><span class="badge b-trap">Contested</span></td>
+            <td><strong>Paper Fallacy (Trap 01) vs. Calibrated Tournaments (Lever 04)</strong></td>
+            <td>2023 LLM exposure studies ("80% exposed") repeated Frey &amp; Osborne’s 2013 whole-job error (47% vs. Arntz et al.’s 9% task reality). Upgraded by continuous calibrated forecasting tournaments (Renaissance + Metaculus) + real usage telemetry.</td>
+          </tr>
+          <tr>
+            <td><strong>ToC 05: Voluntary Corporate "Skills-Based Hiring" Pledges</strong></td>
+            <td>Paradigm A (Surface Pledge)</td>
+            <td><span class="badge b-shock">Failed Alone</span></td>
+            <td><strong>Falsified Alone (0.14% Shift, BGI/HBS 2024) → Needs Lever 05</strong></td>
+            <td>BGI/HBS’s Feb 2024 audit of 77M hires proved ad scrubbing yielded just a 0.14% net hiring shift. Requires AI-graded work-sample verification and employer hiring compacts (Lever 05) to survive the Loop R3 resume flood.</td>
+          </tr>
+          <tr>
+            <td><strong>ToC 06: Reactive Post-Layoff Retraining (TAA &amp; Static WIOA ETPL)</strong></td>
+            <td>Paradigm A (Post-Shock Safety Net)</td>
+            <td><span class="badge b-trap">Contested</span></td>
+            <td><strong>Bypassed by Silent Entry Freezes (Shock 02 &amp; Shock 05)</strong></td>
+            <td>Waiting for WARN notices or UI claims misses AI’s -13% early-career hiring freeze (Stanford DEL/ADP) and back-office compression. Requires pre-layoff commuting-zone early-warning triggers (Lever 03) and AI syllabus diffing (Lever 02).</td>
+          </tr>
+          <tr>
+            <td><strong>ToC 07: Linked Admin Data Enclaves &amp; Enhanced Wage Records</strong></td>
+            <td>Paradigm B Civic Spine</td>
+            <td><span class="badge b-lever" style="background:#E1F2FE;color:#005580;border-color:#9BD4F9;">Strong Conditional</span></td>
+            <td><strong>Core Public-Good Commons Spine (Levers 01, 02 &amp; 03)</strong></td>
+            <td>Upgrading State UI filings to Enhanced Wage Records (occupation + hours via NASWA/JEDx) and linking UI/SLDS enclaves (Coleridge ADRF, RIPL) with frontier AI task telemetry creates the open public backbone for the 4 Decision Appliances.</td>
+          </tr>
+          <tr>
+            <td><strong>ToC 08: Regional Sectoral Compacts &amp; Labor-Management Joint Trusts</strong></td>
+            <td>Paradigm B ("Closed-Loop" Action)</td>
+            <td><span class="badge b-lever">Gold Standard</span></td>
+            <td><strong>Primary Execution Engine (Lever 03 + Lever 05)</strong></td>
+            <td><em>WorkAdvance / Project QUEST</em> sectoral intermediaries and <em>Kaiser-SEIU / Culinary Academy</em> advance-notice joint trusts are supercharged by AI entry-role co-design (Lever 03), syllabus diffing (Lever 02), and work-sample verification (Lever 05).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 05: 2026 FUNDER & BUILDER HEAT OVERLAY -->
+  <section>
+    <div class="sec-head"><span class="sec-num">05</span><h2>2026 Philanthropic &amp; Builder Heat Overlay (Where Capital Is Clustering vs. White Space)</h2></div>
+    <p class="lede">
+      Triangulating Opportunity AI’s <strong>August 10, 2026 Labor Market Data Working Group</strong> and the <strong>July 2026 Convening Bio Book</strong> (<strong>Cluster C: 13 member funders</strong> on Labor Data &amp; Foresight; <strong>Thesis 3: 12 member funders</strong> on the Early-Career Ladder) against our perturbed Meadows system reveals a stark divide between crowded hype and high-leverage white space.
+    </p>
+
+    <div class="heat-grid">
+      <div class="heat-card crowded">
+        <span class="heat-tag" style="color:#9E1C00;">🔥 Zone 1 · Crowded / Over-Indexed Hype</span>
+        <h3>Stock 2 Exposure Dashboards &amp; Scraped Job-Ad Wrappers</h3>
+        <ul>
+          <li>One-off macro "AI Occupation Exposure" papers &amp; unlinked public lookup portals (<strong>Trap 01</strong>)</li>
+          <li>Commercial SaaS LLM wrappers over scraped online job postings &amp; generic skill taxonomies (<strong>Trap 02</strong>)</li>
+          <li>Unassisted data-license drops to capacity-starved state LMI agencies (<strong>Trap 03</strong>)</li>
+          <li>Voluntary corporate "Skills-First" PR pledges without HR verification (<strong>Trap 04</strong>)</li>
+        </ul>
+        <p><strong>System Diagnosis:</strong> Repeats the <strong>$4M unused data index failure</strong> diagnosed by Matt Zieger and the <strong>unused state LMI tool glut</strong> documented by Dan Restuccia, while missing internal task mutation (Shock 01) and the 0.14% pledge reality (Shock 03).</p>
+      </div>
+
+      <div class="heat-card emerging">
+        <span class="heat-tag" style="color:#005580;">⚡ Zone 2 · Emerging Anchor Funder Pilots</span>
+        <h3>Flow A Frontier Telemetry &amp; Flow B Regional/Forecasting Hubs</h3>
+        <ul>
+          <li><strong>Anthropic Economic Index</strong> &amp; <strong>Gates Foundation Frontier Economic Index</strong> (Dan Restuccia — multi-source AI task &amp; labor telemetry)</li>
+          <li><strong>Stanford DEL + ADP Payroll Telemetry</strong> (<em>"Canaries in the Coal Mine?"</em>) &amp; <strong>BGI / HBS / Workday</strong> research</li>
+          <li><strong>Opportunity@Work + Brookings Metro</strong> ($8.5M 2-yr OAI WG pitch: pairing Sectoral task data with Regional commuting-zone activation &amp; policy labs)</li>
+          <li><strong>Renaissance Philanthropy + Metaculus</strong> Labor Automation Forecasting Hub (Justin Heck) &amp; <strong>RAISE US LENS</strong> (Sarah)</li>
+        </ul>
+        <p><strong>System Diagnosis:</strong> High-signal momentum from OAI anchor funders (Gates, GitLab, Siegel, Schmidt Futures, Ballmer, Strada, Families &amp; Workers), but individual pilots risk fragmenting unless wired into shared public-good plumbing (Layer 03) and Flow C execution compacts.</p>
+      </div>
+
+      <div class="heat-card whitespace">
+        <span class="heat-tag" style="color:#025E31;">💎 Zone 3 · Severely Underfunded White Space</span>
+        <h3>Enhanced Wage Records (Gate 0a), 4 Decision Appliances (Flow B) &amp; Entry-Ladder Compacts (Flow C)</h3>
+        <ul>
+          <li><strong>State UI Enhanced Wage Record Upgrades (Gate 0a):</strong> Adding SOC occupation + hours worked in 35+ states (NASWA/JEDx) + Coleridge/RIPL state cloud enclaves</li>
+          <li><strong>The 4 Turnkey Decision Appliances + Embedded State/College TA (Lever 03 / Gate 0b):</strong> Automated ETPL/syllabus diffing (Lever 02) &amp; pre-layoff state stipend triggers</li>
+          <li><strong>Employer Entry-Level Role &amp; AI Apprenticeship Co-Design Compacts (Flow C / Thesis 3):</strong> Re-bundling junior learning ladders to counter Shock 02’s -13% young-worker drop</li>
+          <li><strong>Modernized "AI Advance-Notice &amp; Joint Training Trust" Compacts + Work-Sample Verification (Lever 05 / ToC 08)</strong></li>
+        </ul>
+        <p><strong>System Diagnosis:</strong> The highest marginal philanthropic ROI for Step 5 lies in connecting Zone 2’s frontier telemetry directly into Zone 3’s missing civic plumbing and last-mile Decision Appliances for Colleges, Employers, States, and Workers.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>Opportunity AI · EO × AI Field Map · Step 2 AI Perturbation Layer (<code>labor-market-data</code>)</div>
+    <div>Backed by <code>02-perturbations/labor-market-data-ai-perturbation.yaml</code> · Ready for Step 3 Bipartite Sub-Problem Graph</div>
+  </footer>
+
+</div>
+
+<script>
+const PERT_DATA = {
+  'shock-01': {
+    kicker: '🔴 Shock 01 · Negative AI Shock (Hits Stock 1, Flow A & Balancing Loop B1)',
+    title: 'Sub-12-Month Inside-the-Firm Task Mutation Velocity vs. Multi-Year Survey Lag ("The Sensory Blackout")',
+    body: '<strong>Mechanism &amp; Evidence:</strong> Generative and agentic AI compress task mutation inside surviving occupations from a 10–15 year cycle into <strong>6-to-18 month waves</strong>. As the <strong>Anthropic Economic Index (2025–2026)</strong> proves across millions of conversations, real AI deployment splits <strong>57% augmentation vs. 43% automation</strong> at the subtask level inside jobs. Because 6-digit SOC employment headcounts stay temporarily flat while subtasks mutate (Audrey Michael, OAI WG), 2–5 year BLS/O*NET surveys and 12–36 month college curriculum cycles (Loop B1) suffer a sensory blackout.'
+  },
+  'shock-02': {
+    kicker: '🔴 Shock 02 · Negative AI Shock (Hits Stock 1, Flow C & Gate 0c Worker/Firm Floor)',
+    title: 'The "Silent Entry-Level Ladder Collapse" & On-the-Job Learning Erosion ("Canaries in the Coal Mine")',
+    body: '<strong>Mechanism &amp; Evidence:</strong> Unlike industrial automation that triggered visible plant closures and WARN notices, LLMs absorb the codified, routine cognitive tasks (debugging boilerplate code, first-draft memos, tier-1 support) that historically justified paying entry-level workers while they learned tacit judgment on the job. Using monthly ADP payroll records across 25M+ workers, <strong>Stanford Digital Economy Lab (Brynjolfsson, Chandar &amp; Chen 2025–2026)</strong> proved that early-career workers aged 22–25 in high-AI-exposed roles suffered a <strong>~13% relative employment decline</strong> from peak while age 30+ headcount in the same firms held steady or grew.'
+  },
+  'shock-03': {
+    kicker: '🔴 Shock 03 · New Reinforcing Loop R3 (Hits Flow A, Flow C & Loop R1)',
+    title: 'The Zero-Sum "AI Hiring Funnel DDoS & Ghost-Job Spiral"',
+    body: '<strong>New System Trap (Loop R3):</strong> Candidates use AI auto-apply bots to blast 100–500 resumes/week → employers get flooded by 3×–10× applications → HR teams deploy opaque AI resume filters, leave evergreen "ghost jobs" open, and retreat to degree proxies → scraped job-posting feeds (ToC 03) degrade into synthetic noise while corporate degree-removal pledges stall at a <strong>0.14% net economy-wide hiring shift</strong> across 77M hires (BGI &amp; HBS Feb 2024; Revelio Labs 2026).'
+  },
+  'shock-04': {
+    kicker: '🔴 Shock 04 · Negative AI Shock (Hits Gate 0a Statistical Plumbing & Gate 0b Institutional Capacity)',
+    title: 'Proprietary Telemetry Enclosure & Commercial "AI-Wash" SaaS Extraction',
+    body: '<strong>Mechanism &amp; Evidence:</strong> The highest-velocity signals of how AI is changing work sit inside private corporate walled gardens (frontier AI labs, ADP/Workday payroll, commercial talent graphs), while vendors sell cash-strapped state LMI offices $50k–$250k/yr "AI Skills Taxonomy" wrappers over noisy scraped job ads—compounding Gate 0b capacity starvation (Blair Fischer &amp; Lobna Rava, Aug 2026 OAI WG).'
+  },
+  'shock-05': {
+    kicker: '🔴 Shock 05 · Negative AI Shock (Hits Reinforcing Loop R2 Commuting Zones & Flow C)',
+    title: 'Localized Commuting-Zone Back-Office & Administrative Scarring',
+    body: '<strong>Mechanism &amp; Evidence:</strong> Whereas the 2000s China Shock devastated manufacturing counties, generative AI concentrates task compression in regional commuting zones reliant on back-office clerical support, call centers, claims processing, and routine IT—roles disproportionately held by non-degreed women and STARs. Because &gt;70% of workers remain in their home county (Joe Parilla, Brookings Metro OAI WG), waiting for post-layoff UI triggers risks 10-year regional scarring.'
+  },
+  'lever-01': {
+    kicker: '🟢 Lever 01 · Positive AI Lever (Unlocks Gate 0a & Flow A · Closes Knowledge Gap 1)',
+    title: 'First-Party Frontier AI Task Telemetry + High-Frequency Payroll & Enhanced Wage Record Spine',
+    body: '<strong>The "Inside-the-Firm Microscope":</strong> Fuses (1) privacy-preserving first-party frontier AI task telemetry (Anthropic Economic Index mapping millions of prompts to O*NET tasks), (2) high-frequency private payroll/HRIS aggregates (Stanford DEL + ADP / Workday), and (3) upgraded State UI <strong>Enhanced Wage Records</strong> (adding SOC occupation + hours worked via NASWA/JEDx) into an open public-good schema benchmarked against BLS/Census denominators (Gates Frontier Economic Index &amp; RAISE US).'
+  },
+  'lever-02': {
+    kicker: '🟢 Lever 02 · Positive AI Lever (Unlocks Flow A, Flow B & Compresses Loop B1)',
+    title: 'AI-Powered Unstructured Syllabus, Transcript & Work-Artifact Skill Inference',
+    body: '<strong>Zero-Lag Supply Mapping:</strong> LLMs and semantic embeddings ingest unstructured community college syllabi, training curricula, student transcripts, and worker project portfolios inside state SLDS/UI cloud enclaves (Coleridge ADRF / RIPL) in hours—automatically generating modular syllabus diffs where local courses lag shifting employer task bundles.'
+  },
+  'lever-03': {
+    kicker: '🟢 Lever 03 · Positive AI Lever (Unlocks Flow B & Gate 0b · Closes Knowledge Gap 2)',
+    title: 'Decision-Coupled AI Translation Appliances Wired into the 4 Named End-Users',
+    body: '<strong>OAI Working Group Core Consensus (Matt Zieger, Dan Restuccia, O@W + Brookings):</strong> Replaces unlinked dashboards with <strong>4 Turnkey Decision Appliances</strong>: (1) <em>Colleges/Boards:</em> Automated ETPL/Perkins funding &amp; syllabus diffing; (2) <em>Employers:</em> Entry-level role &amp; AI apprenticeship co-designers; (3) <em>States:</em> Pre-layoff commuting-zone stipend triggers; (4) <em>Workers/Unions:</em> Symmetric task-shift radar &amp; local skill-bridge navigators.'
+  },
+  'lever-04': {
+    kicker: '🟢 Lever 04 · Positive AI Lever (Unlocks Flow A, Flow B & Upgrades ToC 04)',
+    title: 'Continuous Probabilistic Forecasting Tournaments & Sectoral Task Sandboxes',
+    body: '<strong>Calibrated Foresight (Justin Heck, Renaissance Philanthropy + Metaculus OAI WG):</strong> Replaces static one-off "47% vs. 9% Exposure" papers with continuous human+AI probabilistic forecasting tournaments wired to regional workforce boards—producing quarterly scored probability distributions on concrete 12–36 month task inflections.'
+  },
+  'lever-05': {
+    kicker: '🟢 Lever 05 · Positive AI Lever (Unlocks Flow C, Gate 0c & Rewires Loops R1–R3)',
+    title: 'AI-Verified Work-Sample Assessments + Modernized Advance-Notice Sectoral & Joint-Trust Compacts',
+    body: '<strong>Breaking the Execution Wall:</strong> Pairs (1) interactive AI-graded work-sample simulations (giving hiring managers the verification tool missing from the 0.14% corporate degree-pledge stall) with (2) modernized <em>WorkAdvance / Project QUEST</em> sectoral compacts and <em>Kaiser-SEIU / Culinary Academy</em>-style Joint Training Trusts featuring contractual AI deployment advance notice and earn-and-learn transition stipends.'
+  },
+  'trap-01': {
+    kicker: '🟡 Trap 01 · False-Efficiency Trap (Violates Rule 01 · Rots in Stock 2)',
+    title: 'The "$4M AI Exposure Index & Unlinked Public Dashboard" Shelfware Complex',
+    body: '<strong>Why It Fails (Matt Zieger, Aug 2026 OAI WG):</strong> <em>"Every time we start a conversation on labor data, people talk about cool things we could build—and then nobody uses them. I watched a funder spend $4 million building a data index that had no end user."</em> Digitizes Pre-AI ToC 02 (2.4% College Scorecard shift / null CC major switch) and ToC 04 (Frey &amp; Osborne paper exposure).'
+  },
+  'trap-02': {
+    kicker: '🟡 Trap 02 · False-Efficiency Trap (Violates Rule 01 · Amplifies Loops R1 & R3)',
+    title: 'LLM Wrappers Over Scraped Online Job Postings Sold as "Real-Time AI Task Intelligence"',
+    body: '<strong>Why It Fails:</strong> Scraping online job postings and passing them through an LLM digitizes Pre-AI ToC 03 while remaining blind to inside-the-firm task mutation (Shock 01) and silent junior hiring freezes (Shock 02). In 2025–2026, ghost jobs and the Loop R3 AI auto-apply arms race make scraped job ads an even noisier lagging proxy.'
+  },
+  'trap-03': {
+    kicker: '🟡 Trap 03 · False-Efficiency Trap (Violates Rule 02 · Hits Gate 0b Capacity Wall)',
+    title: 'Unassisted Data Subscriptions & Portal Drops to Capacity-Starved State LMI Agencies & Colleges',
+    body: '<strong>Why It Fails (Dan Restuccia, Aug 2026 OAI WG):</strong> <em>"We polled state LMI directors—almost all of them have access to data tools they are not using because they lack the capacity and know-how to integrate them into decision-making."</em> Dropping raw SaaS licenses onto state agencies gutted by a 40% real WIG budget cut fails without Turnkey Appliances + embedded TA (Lever 03).'
+  }
+};
+
+function inspectPert(id) {
+  const d = PERT_DATA[id];
+  if (!d) return;
+  document.getElementById('pert-kicker').textContent = d.kicker;
+  document.getElementById('pert-title').textContent = d.title;
+  document.getElementById('pert-body').innerHTML = d.body;
+}
+
+function filterPerts(kind, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#pert-grid .pert-card').forEach(card => {
+    if (kind === 'all' || card.dataset.kind === kind) {
+      card.style.display = 'block';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+</script>
+
+</body>
+</html>

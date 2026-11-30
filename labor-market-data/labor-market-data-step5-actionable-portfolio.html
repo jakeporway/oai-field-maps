@@ -1,0 +1,1975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="../assets/oai-logo-icon.png">
+<title>Step 5: Actionable Funder Portfolio & System Rewiring — Labor Market Data in the Age of AI (Opportunity AI v3)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAF9F6;
+    --surface: #FFFFFF;
+    --surface-alt: #F3F1EC;
+    --ink: #12171D;
+    --ink-2: #2E3743;
+    --ink-3: #5B6675;
+    --line: #E3E0D6;
+    --line-strong: #C6C1B4;
+
+    /* Bucket A (Existing Moving Trains): Teal / Emerald */
+    --teal: #0D7463;
+    --teal-soft: #E5F5F1;
+    --teal-border: #8CE0CF;
+    --emerald: #047857;
+    --emerald-soft: #D1FAE5;
+
+    /* Bucket B (Commissioned Bridges & Collectives): Violet / Indigo */
+    --violet: #6D28D9;
+    --violet-soft: #F3E8FF;
+    --violet-border: #C4B5FD;
+    --indigo: #3730A3;
+    --indigo-soft: #E0E7FF;
+
+    /* Counterfactual & Diagnostic Accents */
+    --blue: #1E40AF;
+    --blue-soft: #EFF6FF;
+    --blue-border: #93C5FD;
+    --amber: #B45309;
+    --amber-soft: #FEF3C7;
+    --amber-border: #FCD34D;
+    --coral: #BE123C;
+    --coral-soft: #FFE4E6;
+    --coral-border: #FDA4AF;
+
+    --shadow-sm: 0 2px 6px rgba(18, 23, 29, 0.05);
+    --shadow-md: 0 8px 24px rgba(18, 23, 29, 0.08);
+    --shadow-lg: 0 18px 48px rgba(18, 23, 29, 0.16);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    line-height: 1.58;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Alexandria', sans-serif;
+    color: var(--ink);
+    margin: 0;
+    line-height: 1.22;
+    letter-spacing: -0.015em;
+  }
+  code, .mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+  }
+  a {
+    color: var(--blue);
+    text-decoration: none;
+  }
+  a:hover { text-decoration: underline; }
+
+  /* Sticky Top Navigation */
+  .top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    background: rgba(250, 249, 246, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Alexandria', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .step-pill {
+    background: var(--ink);
+    color: #fff;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .step-pill.active-step {
+    background: var(--teal);
+  }
+  .nav-links {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .nav-links a {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-2);
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+  }
+  .nav-links a:hover {
+    background: var(--surface);
+    border-color: var(--line-strong);
+    text-decoration: none;
+  }
+  .nav-links a.step-link {
+    background: var(--surface-alt);
+    border-color: var(--line);
+  }
+
+  .container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 28px 32px 80px;
+  }
+
+  /* Hero Header */
+  .hero {
+    background: linear-gradient(135deg, #FFFFFF 0%, #F1F5F9 100%);
+    border: 1.5px solid var(--line-strong);
+    border-radius: 16px;
+    padding: 28px 32px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 24px;
+  }
+  .hero-eyebrow {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid transparent;
+  }
+  .badge-teal { background: var(--teal-soft); color: var(--teal); border-color: var(--teal-border); }
+  .badge-violet { background: var(--violet-soft); color: var(--violet); border-color: var(--violet-border); }
+  .badge-blue { background: var(--blue-soft); color: var(--blue); border-color: var(--blue-border); }
+  .badge-amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+  .badge-coral { background: var(--coral-soft); color: var(--coral); border-color: var(--coral-border); }
+
+  .hero h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+  .hero-sub {
+    font-size: 14.5px;
+    color: var(--ink-2);
+    max-width: 1180px;
+    margin-bottom: 18px;
+  }
+  .hero-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .kpi-val {
+    font-family: 'Alexandria', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .kpi-label {
+    font-size: 11.5px;
+    color: var(--ink-3);
+    margin-top: 2px;
+  }
+
+  /* Section Headers */
+  .section-block {
+    margin-top: 36px;
+  }
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--teal);
+  }
+  .section-title {
+    font-size: 21px;
+    margin-top: 2px;
+  }
+
+  /* Interactive System Rewiring Map */
+  .rewiring-explorer {
+    background: var(--surface);
+    border: 1.5px solid var(--line-strong);
+    border-radius: 14px;
+    padding: 20px 24px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 24px;
+  }
+  .rewire-controls-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .root-switcher-group {
+    display: inline-flex;
+    background: var(--surface-alt);
+    border: 1px solid var(--line-strong);
+    border-radius: 9px;
+    padding: 3px;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .root-switch-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-2);
+    font-family: 'Alexandria', sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .root-switch-btn.active-root {
+    background: var(--ink);
+    color: #fff;
+  }
+  .onion-toggle-btn {
+    border: 1.5px solid var(--blue);
+    background: var(--blue-soft);
+    color: var(--blue);
+    font-family: 'Alexandria', sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .onion-toggle-btn.onion-on {
+    background: var(--blue);
+    color: #fff;
+  }
+  .onion-layer-badge {
+    display: none;
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--line-strong);
+    font-size: 10px;
+    color: var(--blue);
+    line-height: 1.35;
+  }
+  .onion-active .onion-layer-badge {
+    display: block;
+  }
+  .ai-roots-strip {
+    display: none;
+    grid-template-columns: repeat(5, minmax(200px, 1fr));
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+  .ai-roots-strip.active-view {
+    display: grid;
+  }
+  .system-pipeline-strip.hidden-view {
+    display: none;
+  }
+  .rewire-toolbar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    align-items: center;
+  }
+  .rewire-chip-btn {
+    border: 1px solid var(--line-strong);
+    background: var(--surface-alt);
+    color: var(--ink-2);
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .rewire-chip-btn:hover {
+    border-color: var(--ink);
+    background: #fff;
+  }
+  .rewire-chip-btn.active-ba {
+    background: var(--teal);
+    color: #fff;
+    border-color: var(--teal);
+  }
+  .rewire-chip-btn.active-bb {
+    background: var(--violet);
+    color: #fff;
+    border-color: var(--violet);
+  }
+
+  .system-pipeline-strip {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(150px, 1fr));
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+  .pipe-col-node {
+    background: var(--surface-alt);
+    border: 1.5px solid var(--line-strong);
+    border-radius: 10px;
+    padding: 10px;
+    transition: all 0.2s ease;
+    position: relative;
+  }
+  .pipe-col-node.dimmed-node {
+    opacity: 0.28;
+    filter: grayscale(70%);
+  }
+  .pipe-col-node.rewired-highlight-ba {
+    background: var(--teal-soft);
+    border-color: var(--teal);
+    box-shadow: 0 0 0 2px rgba(13, 116, 99, 0.25);
+    transform: translateY(-2px);
+  }
+  .pipe-col-node.rewired-highlight-bb {
+    background: var(--violet-soft);
+    border-color: var(--violet);
+    box-shadow: 0 0 0 2px rgba(109, 40, 217, 0.25);
+    transform: translateY(-2px);
+  }
+  .pipe-col-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--ink-3);
+    text-transform: uppercase;
+  }
+  .pipe-col-title {
+    font-family: 'Alexandria', sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 3px 0 6px;
+    line-height: 1.25;
+  }
+  .pipe-col-status {
+    font-size: 10.5px;
+    color: var(--ink-2);
+    background: rgba(255,255,255,0.75);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 4px 6px;
+  }
+
+  .rewire-narrative-banner {
+    margin-top: 14px;
+    background: var(--surface-alt);
+    border-left: 4px solid var(--teal);
+    border-radius: 8px;
+    padding: 12px 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+  }
+  .rib-col h4 {
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+  .rib-col p {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--ink-2);
+  }
+
+  /* Decision-Maker Matrix */
+  .rs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .rs-col {
+    background: var(--surface);
+    border: 1.5px solid var(--line-strong);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .rs-col h3 { font-size: 15px; margin-bottom: 4px; }
+  .rs-sub { font-size: 11.5px; color: var(--ink-3); margin-bottom: 10px; }
+  .rs-list { margin: 0; padding-left: 16px; font-size: 12.5px; color: var(--ink-2); }
+  .rs-list li { margin-bottom: 6px; }
+
+  /* Portfolio Cards Grid */
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+  .action-card {
+    background: var(--surface);
+    border: 1.5px solid var(--line-strong);
+    border-radius: 14px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .action-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  .action-card.bucket-a-card {
+    border-top: 5px solid var(--teal);
+  }
+  .action-card.bucket-b-card {
+    border-top: 5px solid var(--violet);
+  }
+
+  .ac-eyebrow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .ac-id {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .ac-id.ba-id { background: var(--teal-soft); color: var(--teal); }
+  .ac-id.bb-id { background: var(--violet-soft); color: var(--violet); }
+
+  .ac-lens-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    color: var(--ink-2);
+    border: 1px solid var(--line);
+  }
+
+  .ac-title {
+    font-size: 17.5px;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+
+  .ac-node-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .pe-node-pill {
+    font-size: 11px;
+    font-weight: 600;
+    background: #F8FAFC;
+    border: 1px solid var(--line-strong);
+    color: var(--ink-2);
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  /* Dual-Hyperlinked Organization & Program Pills */
+  .ac-orgs-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+  .ac-orgs-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-3);
+    margin-bottom: 6px;
+  }
+  .ac-org-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .org-link-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 7px;
+    padding: 4px 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .org-link-pill a {
+    color: var(--blue);
+    font-weight: 600;
+  }
+  .org-link-pill .prog-sublink {
+    font-size: 10.5px;
+    color: var(--teal);
+    background: var(--teal-soft);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+
+  /* Rewiring Summary Inside Card */
+  .ac-rewire-box {
+    border-left: 3px solid var(--indigo);
+    padding-left: 10px;
+    margin-bottom: 12px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+  }
+  .ac-rewire-box strong { color: var(--ink); }
+
+  /* Counterfactual Strip (Faster / Cheaper / Scale) */
+  .counterfactual-strip {
+    background: linear-gradient(90deg, #F0FDFA 0%, #F5F3FF 100%);
+    border: 1px solid var(--teal-border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+  }
+  .cf-header {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 6px;
+  }
+  .cf-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .cf-cell {
+    background: rgba(255,255,255,0.85);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 6px 8px;
+    font-size: 11.5px;
+  }
+  .cf-cell-title {
+    font-weight: 700;
+    color: var(--ink);
+    display: block;
+    font-size: 10.5px;
+    text-transform: uppercase;
+  }
+
+  .ac-actions-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+  .btn-memo {
+    background: var(--ink);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 13px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Alexandria', sans-serif;
+  }
+  .btn-memo:hover { opacity: 0.9; }
+  .btn-highlight-map {
+    background: var(--surface-alt);
+    color: var(--ink-2);
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-highlight-map:hover {
+    background: #fff;
+    border-color: var(--ink);
+  }
+
+  /* Funder Matchmaker Table */
+  .match-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border: 1.5px solid var(--line-strong);
+    border-radius: 12px;
+    overflow: hidden;
+    font-size: 12.5px;
+  }
+  .match-table th {
+    background: var(--ink);
+    color: #fff;
+    text-align: left;
+    padding: 11px 14px;
+    font-family: 'Alexandria', sans-serif;
+    font-size: 12px;
+  }
+  .match-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  .match-table tr:nth-child(even) td { background: #FAF9F6; }
+  .sig-badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-right: 4px;
+    margin-bottom: 3px;
+  }
+  .sig-pitch { background: var(--coral-soft); color: var(--coral); border: 1px solid var(--coral-border); }
+  .sig-vehicle { background: var(--teal-soft); color: var(--teal); border: 1px solid var(--teal-border); }
+  .sig-strategy { background: var(--blue-soft); color: var(--blue); border: 1px solid var(--blue-border); }
+
+  /* Slide-Over Executive Memo Modal */
+  .memo-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(18, 23, 29, 0.55);
+    backdrop-filter: blur(4px);
+    z-index: 200;
+    display: none;
+    justify-content: flex-end;
+  }
+  .memo-backdrop.open { display: flex; }
+  .memo-modal {
+    width: min(820px, 95vw);
+    height: 100vh;
+    background: var(--surface);
+    overflow-y: auto;
+    padding: 28px 32px 60px;
+    box-shadow: var(--shadow-lg);
+    border-left: 2px solid var(--ink);
+  }
+  .memo-close-btn {
+    background: var(--surface-alt);
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-weight: 700;
+    cursor: pointer;
+    float: right;
+  }
+  .memo-section {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .memo-section h4 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--teal);
+    margin-bottom: 6px;
+  }
+  .before-after-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .ba-box-red {
+    background: var(--coral-soft);
+    border: 1px solid var(--coral-border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+  }
+  .ba-box-green {
+    background: var(--teal-soft);
+    border: 1px solid var(--teal-border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+  }
+
+  @media (max-width: 1080px) {
+    .portfolio-grid, .rs-grid, .rewire-narrative-banner, .before-after-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div style="background:#000000; color:#FFFFFF; font-family:'Alexandria',system-ui,sans-serif; font-size:12px; font-weight:700; padding:7px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; letter-spacing:0.02em;">
+  <div>
+    <a href="index.html" style="color:#7FBEFF; text-decoration:none;">← Labor Market Data Suite Hub</a>
+    <span style="color:#666; margin:0 8px;">|</span>
+    <span style="color:#FFFFFF; font-weight:600;">Opportunity AI · Economic Opportunity × AI Field Map</span>
+  </div>
+  <div style="display:flex; gap:14px; flex-wrap:wrap;">
+    <a href="labor-market-data-executive-summary.html" style="color:#C68AF1; text-decoration:none;">Executive Paper</a>
+    <a href="labor-market-data-step1-baseline.html" style="color:#E5E7EB; text-decoration:none;">Step 1</a>
+    <a href="labor-market-data-step2-ai-perturbation.html" style="color:#E5E7EB; text-decoration:none;">Step 2</a>
+    <a href="labor-market-data-step3-subproblems.html" style="color:#E5E7EB; text-decoration:none;">Step 3</a>
+    <a href="labor-market-data-step4-actor-landscape.html" style="color:#E5E7EB; text-decoration:none;">Step 4</a>
+    <a href="labor-market-data-step5-actionable-portfolio.html" style="color:#19C572; text-decoration:none;">Step 5 Portfolio</a>
+  </div>
+</div>
+
+
+<nav class="top-nav">
+  <div class="nav-brand">
+    <span class="step-pill"><a href="labor-market-data-step1-baseline.html" style="color:#fff;">Step 1: Pre-2023 Baseline</a></span>
+    <span class="step-pill"><a href="labor-market-data-step2-ai-perturbation.html" style="color:#fff;">Step 2: AI Perturbation</a></span>
+    <span class="step-pill"><a href="labor-market-data-step3-subproblems.html" style="color:#fff;">Step 3: 4-Layer Graph</a></span>
+    <span class="step-pill"><a href="labor-market-data-step4-actor-landscape.html" style="color:#fff;">Step 4: 70+ Actor &amp; Practitioner Map</a></span>
+    <span class="step-pill active-step">Step 5: Actionable Funder Portfolio</span>
+    <span>Labor Market Data: Sensing, Foresight &amp; Action for Good Jobs</span>
+  </div>
+  <div class="nav-links">
+    <a href="#sec-map">1. Multi-Root Rewiring Explorer</a>
+    <a href="#sec-decision-makers">2. 4 Decision-Maker Playbooks</a>
+    <a href="#sec-bucket-a" style="color:var(--teal);">3. Bucket A: 7 Moving Trains</a>
+    <a href="#sec-bucket-b" style="color:var(--violet);">4. Bucket B: 5 Commissioned Builds</a>
+    <a href="#sec-matchmaker">5. Funder Matchmaker</a>
+    <a href="labor-market-data-executive-summary.html" class="step-link" style="background:var(--ink); color:#fff; border-color:var(--ink);">📄 Open 5-Page Executive Briefing Paper ↗</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- HERO HEADER -->
+  <header class="hero">
+    <div class="hero-eyebrow">
+      <span class="badge badge-teal">Step 5 of 5 · Actionable Funder Portfolio</span>
+      <span class="badge badge-violet">7 Bucket A Moving Trains + 5 Bucket B Commissioned Bridges</span>
+      <span class="badge badge-blue">Self-Contained Plain-English Node Labels</span>
+      <span class="badge badge-amber">Counterfactual ROI: Faster · Cheaper · Higher Scale</span>
+      <span class="badge badge-coral">Anti-$4M-Shelfware &amp; 0.14% Hiring-Stall Guardrails</span>
+    </div>
+    <h1>Step 5: Actionable Funder Portfolio — Rewiring the Economy's Labor Sensory-Motor Loop in the Age of AI</h1>
+    <p class="hero-sub">
+      Why do billions of dollars in workforce training and hundreds of corporate "skills-based hiring" pledges fail to protect workers when AI reshapes jobs? Because our labor data system has a <strong>severed sensory-motor loop</strong>: frontier AI labs and corporate HCM systems (<strong>Columns 1 &amp; 5</strong>) see task automation and the <strong>-13% to -20% entry-level hiring freeze</strong> in real time, while state UI wage records lack occupational codes in ~38 states (<strong>Column 2</strong>), funders risk spending <strong>$4M on unlinked exposure dashboards</strong> (<strong>Column 4</strong>), understaffed state LMI agencies and community colleges lack decision appliances (<strong>Column 6</strong>), corporate skills-based hiring pledges change actual hiring on <strong>&lt;0.14% of jobs</strong> (<strong>Column 7</strong>), and <strong>only 1 of 15 funder vehicles</strong> backs pre-layoff "AI Advance-Notice" worker redeployment trusts (<strong>Column 8</strong>). Below are <strong>12 concrete philanthropic bets</strong>—with click-to-open Executive Investment Memos, visual map rewiring, and counterfactual ROI.
+    </p>
+
+    <div class="hero-kpis">
+      <div class="kpi-card">
+        <div class="kpi-val" style="color:var(--teal);">7 Bucket A Clusters</div>
+        <div class="kpi-label"><strong>"Moving Trains" to Back Now:</strong> Multi-source task/payroll telemetry, JEDx/Coleridge enclaves, Metaculus foresight, BGI/CCRC decision appliances, Opportunity@Work + Brookings ($8.5M), Guild/Multiverse bridges, &amp; Kaiser-SEIU/Culinary advance-notice trusts.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" style="color:var(--violet);">5 Bucket B Builds</div>
+        <div class="kpi-label"><strong>Commissioned Bridges &amp; Collectives:</strong> Open Corporate Task API (Workday/ADP/Anthropic → Colleges), 35-State EWR + AI Syllabus Diffing, State Decision Appliance + Fellow Wrapper, 30-Min Work-Sample Hiring Compact, &amp; AI Advance-Notice Incubator.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" style="color:var(--coral);">0.14% → Verified Hire</div>
+        <div class="kpi-label"><strong>Breaking the Hiring Stall:</strong> Replaces unverified keyword resumes with 30-minute interactive AI work-sample simulations wired directly into regional employer ATS pipelines.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" style="color:var(--blue);">6–12 Mo Pre-Layoff</div>
+        <div class="kpi-label"><strong>Pre-Displacement Redeployment:</strong> Scales contractual "AI Advance-Notice" joint training trusts (Column 8) so clerical, healthcare, and hospitality workers retrain on paid time <em>before</em> AI goes live.</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: INTERACTIVE SYSTEM REWIRING EXPLORER -->
+  <section class="section-block" id="sec-map">
+    <div class="section-header">
+      <div>
+        <div class="section-num">Section 01 · Interactive Multi-Root System Rewiring Explorer + Onion-Skin Context</div>
+        <h2 class="section-title">How Each Bucket A &amp; Bucket B Bet Rewires the 8 System Columns &amp; 5 AI Stack Roots</h2>
+      </div>
+      <div style="font-size:12px; color:var(--ink-3);">Switch graph roots or toggle the Step 3/4 Onion-Skin overlay to inspect every portfolio intervention</div>
+    </div>
+
+    <div class="rewiring-explorer" id="rewiring-explorer-box">
+      <!-- ROOT SWITCHER + ONION SKIN CONTROLS -->
+      <div class="rewire-controls-bar">
+        <div class="root-switcher-group">
+          <button class="root-switch-btn active-root" id="btn-view-meadows" onclick="switchGraphRoot('meadows')">
+            🧭 Root View 1: 8-Column Labor Data &amp; Practitioner Pipeline (Cols 1–4 Generators · Cols 5–8 Practitioners)
+          </button>
+          <button class="root-switch-btn" id="btn-view-airoots" onclick="switchGraphRoot('airoots')">
+            🤖 Root View 2: 5-Layer AI &amp; Data Infrastructure Stack (Telemetry → Enclaves → Foresight → Appliances → Action)
+          </button>
+        </div>
+        <button class="onion-toggle-btn" id="btn-toggle-onion" onclick="toggleOnionSkin()">
+          🧅 Toggle Step 3 &amp; Step 4 Onion-Skin Context Overlay
+        </button>
+      </div>
+
+      <div class="rewire-toolbar" id="rewire-toolbar-btns">
+        <button class="rewire-chip-btn active-ba" onclick="highlightRewiring('all', this)">Show All 12 Portfolio Bets</button>
+        <button class="rewire-chip-btn" onclick="highlightRewiring('bucket-a-01', this)">A-01: Task &amp; Payroll Telemetry (Col 1)</button>
+        <button class="rewire-chip-btn" onclick="highlightRewiring('bucket-a-02', this)">A-02: Enhanced Wage Enclaves (Col 2)</button>
+        <button class="rewire-chip-btn" onclick="highlightRewiring('bucket-a-03', this)">A-03: Probabilistic Foresight (Col 3)</button>
+        <button class="rewire-chip-btn" onclick="highlightRewiring('bucket-a-04', this)">A-04: State/College Appliances (Col 6)</button>
+        <button class="rewire-chip-btn" onclick="highlightRewiring('bucket-a-05', this)">A-05: Regional Employer Compacts (Col 7)</button>
+        <button class="rewire-chip-btn" onclick="highlightRewiring('bucket-a-06', this)">A-06: Corporate HCM Bridges (Col 5)</button>
+        <button class="rewire-chip-btn" onclick="highlightRewiring('bucket-a-07', this)">A-07: AI Advance-Notice Trusts (Col 8)</button>
+        <button class="rewire-chip-btn" onclick="highlightRewiring('bucket-b-01', this)">B-01: Open Corporate Task API (Cols 5+1→6)</button>
+        <button class="rewire-chip-btn" onclick="highlightRewiring('bucket-b-02', this)">B-02: 35-State EWR &amp; Syllabus Diffing (Cols 2↔6)</button>
+        <button class="rewire-chip-btn" onclick="highlightRewiring('bucket-b-03', this)">B-03: State Appliance + Fellow Wrapper (Cols 3+4→6)</button>
+        <button class="rewire-chip-btn" onclick="highlightRewiring('bucket-b-04', this)">B-04: 30-Min Work-Sample Compact (Cols 7↔5)</button>
+        <button class="rewire-chip-btn" onclick="highlightRewiring('bucket-b-05', this)">B-05: Pre-Layoff Redeployment Incubator (Cols 8↔5+6)</button>
+      </div>
+
+      <!-- ROOT VIEW 1: 8-COLUMN SYSTEM PIPELINE STRIP -->
+      <div class="system-pipeline-strip" id="view-meadows-strip">
+        <div class="pipe-col-node" id="map-col-col_1_frontier_task_payroll_telemetry">
+          <div class="pipe-col-num">Col 1 · Data Gen (Flow A &amp; Gap 1)</div>
+          <div class="pipe-col-title">Frontier AI Task Telemetry &amp; Payroll Micro-Data</div>
+          <div class="pipe-col-status"><strong>10 Actors · 3 Funds</strong><br>Anthropic, Stanford/ADP, OpenAI, RAISE US, Yale, MIT</div>
+          <div class="onion-layer-badge"><strong>Step 3:</strong> Solves Inside-the-Firm Task Opacity (Gap 1)<br><strong>Step 4:</strong> Fast-growing ($25M+), needs sub-state college APIs</div>
+        </div>
+        <div class="pipe-col-node" id="map-col-col_2_admin_wage_enclaves_and_surveys">
+          <div class="pipe-col-num">Col 2 · Data Gen (Gate 0a Spine)</div>
+          <div class="pipe-col-title">Public Statistical Spine, Enhanced Wage Records &amp; Cloud Enclaves</div>
+          <div class="pipe-col-status"><strong>7 Actors · 3 Funds</strong><br>BLS/O*NET, NASWA/JEDx, Coleridge ADRF, RIPL, CTDL</div>
+          <div class="onion-layer-badge"><strong>Step 3:</strong> Gate 0a (~38 states lack SOC occupation on UI wages)<br><strong>Step 4:</strong> High leverage via Coleridge ADRF &amp; JEDx</div>
+        </div>
+        <div class="pipe-col-node" id="map-col-col_3_probabilistic_foresight_and_exposure">
+          <div class="pipe-col-num">Col 3 · Data Gen (Loop B1 Foresight)</div>
+          <div class="pipe-col-title">Probabilistic Forecasting Tournaments &amp; Task-Exposure Models</div>
+          <div class="pipe-col-status"><strong>6 Actors · 2 Funds</strong><br>Renaissance + Metaculus Hub, Brookings + Upjohn, AIOE</div>
+          <div class="onion-layer-badge"><strong>Step 3:</strong> Compresses 3–10 yr curriculum lag (Loop B1)<br><strong>Step 4:</strong> Needs direct feed into Col 6 college deans</div>
+        </div>
+        <div class="pipe-col-node" id="map-col-col_4_scraped_rtlmi_and_unlinked_portals">
+          <div class="pipe-col-num">Col 4 · Data Gen (Stock 2 Plateau)</div>
+          <div class="pipe-col-title">Scraped Job-Posting RT-LMI &amp; Unlinked Exposure Portals</div>
+          <div class="pipe-col-status"><strong>6 Clusters · $4M Shelfware Risk</strong><br>Lightcast, Revelio, Draup, LinkUp, Static Scorecards</div>
+          <div class="onion-layer-badge"><strong>Step 3:</strong> Stock 2 ($4M unused maps) &amp; Loop R1 (Ad Mirage)<br><strong>Step 4:</strong> Drain into Col 6 &amp; Col 7 decision appliances</div>
+        </div>
+        <div class="pipe-col-node" id="map-col-col_5_corporate_hcm_and_internal_talent_ai">
+          <div class="pipe-col-num">Col 5 · Practitioners (Inside Firms)</div>
+          <div class="pipe-col-title">Corporate Enterprise HCM, Internal Talent AI &amp; Reskilling</div>
+          <div class="pipe-col-status"><strong>11 Giants · Walled Garden</strong><br>Workday, ServiceNow, Eightfold, Walmart, JPMC, Guild, Multiverse</div>
+          <div class="onion-layer-badge"><strong>Step 3:</strong> Real-time task &amp; reskilling loop inside Fortune 500<br><strong>Step 4:</strong> Target for B-01 Corporate Data Philanthropy API</div>
+        </div>
+        <div class="pipe-col-node" id="map-col-col_6_state_and_college_decision_appliances">
+          <div class="pipe-col-num">Col 6 · Practitioners (DMs 1 &amp; 3)</div>
+          <div class="pipe-col-title">State LMI &amp; Community College Turnkey Decision Appliances</div>
+          <div class="pipe-col-status"><strong>8 Actors · Gate 0b Capacity Gap</strong><br>BGI, CCRC + Colleges, RIPL, JFF, NSC, Skillful/RFA</div>
+          <div class="onion-layer-badge"><strong>Step 3:</strong> Gate 0b (Restuccia State LMI capacity deficit)<br><strong>Step 4:</strong> Pair turnkey appliances with embedded fellows</div>
+        </div>
+        <div class="pipe-col-node" id="map-col-col_7_sectoral_entry_ladder_and_verification">
+          <div class="pipe-col-num">Col 7 · Practitioners (DM 2 Hiring)</div>
+          <div class="pipe-col-title">Regional Sectoral Compacts, Entry-Role Redesign &amp; Work-Sample Eval</div>
+          <div class="pipe-col-status"><strong>10 Actors · 0.14% Hiring Stall</strong><br>Opportunity@Work + Brookings ($8.5M), Per Scholas, QUEST, Vervoe</div>
+          <div class="onion-layer-badge"><strong>Step 3:</strong> Flow C (0.14% skills-hiring stall &amp; -13% junior freeze)<br><strong>Step 4:</strong> Wire 30-min work samples into regional compacts</div>
+        </div>
+        <div class="pipe-col-node" id="map-col-col_8_advance_notice_trusts_and_worker_radars">
+          <div class="pipe-col-num">Col 8 · Practitioners (DM 4 Workers)</div>
+          <div class="pipe-col-title">'AI Advance-Notice' Joint Training Trusts &amp; Worker Skill Radars</div>
+          <div class="pipe-col-status"><strong>10 Pioneers · ONLY 1 FUND</strong><br>Kaiser-SEIU Trust, Futuro Health, Culinary CALV, WRTP, CareerVillage</div>
+          <div class="onion-layer-badge"><strong>Step 3:</strong> Gate 0c &amp; Loop R2 (6–12 mo pre-layoff redeployment)<br><strong>Step 4:</strong> #1 Philanthropic Desert despite 100% wage retention</div>
+        </div>
+      </div>
+
+      <!-- ROOT VIEW 2: 5 AI & DATA INFRASTRUCTURE ROOTS STRIP -->
+      <div class="ai-roots-strip" id="view-airoots-strip">
+        <div class="pipe-col-node" id="ai-root-ai_root_1_telemetry_spine">
+          <div class="pipe-col-num">AI Stack Root 1 · Real-Time Sensing</div>
+          <div class="pipe-col-title">First-Party Frontier AI Task Telemetry &amp; Payroll Micro-Data</div>
+          <div class="pipe-col-status"><strong>Maps to Columns 1 &amp; 5</strong><br>Anthropic Economic Index, Stanford DEL + ADP, OpenAI, Workday, Gusto, RAISE US</div>
+        </div>
+        <div class="pipe-col-node" id="ai-root-ai_root_2_admin_enclaves_and_ewr">
+          <div class="pipe-col-num">AI Stack Root 2 · Verification Plumbing</div>
+          <div class="pipe-col-title">State UI Enhanced Wage Records, Cloud Enclaves &amp; AI Syllabus Inference</div>
+          <div class="pipe-col-status"><strong>Maps to Columns 2 &amp; 6</strong><br>NASWA/JEDx, Coleridge ADRF, RIPL, Credential Engine (CTDL), CCRC Syllabus Parser</div>
+        </div>
+        <div class="pipe-col-node" id="ai-root-ai_root_3_probabilistic_foresight">
+          <div class="pipe-col-num">AI Stack Root 3 · Calibrated Foresight</div>
+          <div class="pipe-col-title">Continuous Probabilistic Forecasting &amp; Task Tipping-Point Models</div>
+          <div class="pipe-col-status"><strong>Maps to Columns 3 &amp; 6</strong><br>Renaissance Philanthropy + Metaculus Hub, Brookings Metro + Upjohn, Felten AIOE</div>
+        </div>
+        <div class="pipe-col-node" id="ai-root-ai_root_4_decision_appliances">
+          <div class="pipe-col-num">AI Stack Root 4 · Workflow Appliances</div>
+          <div class="pipe-col-title">Turnkey Decision Appliances for State WIOA, College Deans &amp; Workers</div>
+          <div class="pipe-col-status"><strong>Maps to Columns 4, 6 &amp; 8</strong><br>Burning Glass Institute, CCRC Guided Pathways, RIPL, CareerVillage 'Coach', SkillUp</div>
+        </div>
+        <div class="pipe-col-node" id="ai-root-ai_root_5_verified_hiring_and_advance_notice">
+          <div class="pipe-col-num">AI Stack Root 5 · Verified Action</div>
+          <div class="pipe-col-title">30-Min Work-Sample Verification, Employer Compacts &amp; AI Advance-Notice Trusts</div>
+          <div class="pipe-col-status"><strong>Maps to Columns 5, 7 &amp; 8</strong><br>Opportunity@Work + Brookings ($8.5M), Per Scholas, Vervoe/CodeSignal, Kaiser-SEIU, CALV</div>
+        </div>
+      </div>
+
+      <div class="rewire-narrative-banner" id="rewire-info-banner">
+        <div class="rib-col">
+          <h4 style="color:var(--coral);">🔴 Broken Status Quo Being Fixed</h4>
+          <p id="rib-broken">Public surveys lag by 18–36 months while ~38 states lack occupational codes on UI wage records (Col 2); funders risk spending $4M on unused exposure dashboards (Col 4); understaffed state LMI shops lack decision appliances (Col 6); corporate skills-hiring pledges move &lt;0.14% of jobs while junior hiring drops -13% to -20% (Col 7); and workers get zero advance notice before clerical/support tasks are automated (Col 8).</p>
+        </div>
+        <div class="rib-col">
+          <h4 style="color:var(--teal);">🟢 How the Portfolio Rewires the System</h4>
+          <p id="rib-rewired">Select any Bucket A or Bucket B intervention above (or switch between the <strong>8 System Columns</strong> and the <strong>5 AI Stack Roots</strong>) to see how each bet wires data generators (Cols 1–4) directly into practitioner decision workflows (Cols 5–8).</p>
+        </div>
+        <div class="rib-col">
+          <h4 style="color:var(--violet);">⚡ Counterfactual Impact (Faster · Cheaper · Scale)</h4>
+          <p id="rib-counterfactual"><strong>Showing all 12 Portfolio Bets.</strong> Click any specific bet to isolate its system rewiring and counterfactual ROI.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: THE 4 NAMED DECISION-MAKERS PLAYBOOK -->
+  <section class="section-block" id="sec-decision-makers">
+    <div class="section-header">
+      <div>
+        <div class="section-num">Section 02 · Working Backward From the Decision (The Anti-$4M-Shelfware Rule)</div>
+        <h2 class="section-title">How the Portfolio Wires Data Directly Into the 4 Named Decision-Makers' Workflows</h2>
+      </div>
+      <div style="font-size:12px; color:var(--ink-3);">Every dollar in Bucket A &amp; Bucket B is anchored to a specific statutory or hiring decision</div>
+    </div>
+
+    <div class="rs-grid" style="grid-template-columns: repeat(4, 1fr);">
+      <div class="rs-col" style="border-top:4px solid var(--teal);">
+        <h3>1. State Workforce / WIOA Director</h3>
+        <div class="rs-sub">Statutory Decision: Allocating WIOA ETPL, Perkins V &amp; Workforce Pell Dollars</div>
+        <ul class="rs-list">
+          <li><strong>What Fails:</strong> Dropping a 200-page national AI exposure PDF on a 4-person state LMI agency with no staff capacity (<em>Gate 0b</em>).</li>
+          <li><strong>The Rewired Path:</strong> Turn on <strong>JEDx Enhanced Wage Records + Coleridge ADRF (A-02, B-02)</strong> → Deploy a turnkey <strong>BGI/RIPL WIOA Eligibility Appliance wrapped with a 2-yr Embedded Data Fellow (A-04, B-03)</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="rs-col" style="border-top:4px solid var(--blue);">
+        <h3>2. Community College Dean &amp; Sectoral Trainer</h3>
+        <div class="rs-sub">Operational Decision: Updating Course Syllabi &amp; Launching New Certificates</div>
+        <ul class="rs-list">
+          <li><strong>What Fails:</strong> Designing a 2-year degree off 3-year-old BLS surveys or noisy job ads while junior tasks get automated (<em>Loop B1 Lag</em>).</li>
+          <li><strong>The Rewired Path:</strong> Ingest <strong>Quarterly Corporate/Frontier Task Telemetry (A-01, B-01)</strong> + <strong>Metaculus 12–36 Mo Foresight Alerts (A-03)</strong> → Run <strong>CCRC + CTDL AI Syllabus Diffing (A-04, B-02)</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="rs-col" style="border-top:4px solid var(--violet);">
+        <h3>3. Regional Employer Hiring Consortium</h3>
+        <div class="rs-sub">Market Decision: Redesigning Entry-Level Roles &amp; Hiring Non-Degreed Talent</div>
+        <ul class="rs-list">
+          <li><strong>What Fails:</strong> Corporate "tear the paper ceiling" press releases that change actual hiring on &lt;0.14% of jobs while cutting junior hiring by -13% to -20% (<em>Loops R1 &amp; R3</em>).</li>
+          <li><strong>The Rewired Path:</strong> Back the <strong>Opportunity@Work + Brookings $8.5M Regional Activation Compact &amp; Per Scholas/QUEST (A-05)</strong> + <strong>30-Minute Interactive Work-Sample ATS Bypass &amp; Multiverse Apprenticeships (A-06, B-04)</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="rs-col" style="border-top:4px solid var(--amber);">
+        <h3>4. Incumbent Worker &amp; Labor-Management Trust</h3>
+        <div class="rs-sub">Life Decision: Retraining 6–12 Months <em>Before</em> AI Automates Current Tasks</div>
+        <ul class="rs-list">
+          <li><strong>What Fails:</strong> Waiting until after a clerical, call-center, or billing worker is laid off—locking in a -15% to -30% permanent wage scar (<em>Gate 0c</em>).</li>
+          <li><strong>The Rewired Path:</strong> Replicate <strong>Kaiser-SEIU / Futuro Health / Culinary Academy 6–12 Month "AI Advance-Notice" Joint Redeployment Trusts + CareerVillage Worker Skill Radars (A-07, B-05)</strong>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: BUCKET A (7 EXISTING CLUSTERS / MOVING TRAINS) -->
+  <section class="section-block" id="sec-bucket-a">
+    <div class="section-header">
+      <div>
+        <div class="section-num" style="color:var(--teal);">Section 03 · Bucket A ("Moving Trains" to Back Right Now)</div>
+        <h2 class="section-title">7 High-Performing Existing Clusters Ready for Immediate Co-Funding ($250K–$8.5M Tickets)</h2>
+      </div>
+      <span class="badge badge-teal">Proven Field Operators · Dual Org + Program Hyperlinks · Click Any Card for Full Investment Memo</span>
+    </div>
+
+    <div class="portfolio-grid" id="bucket-a-container"></div>
+  </section>
+
+  <!-- SECTION 4: BUCKET B (5 COMMISSIONED PROJECTS, BRIDGES & COLLECTIVES) -->
+  <section class="section-block" id="sec-bucket-b">
+    <div class="section-header">
+      <div>
+        <div class="section-num" style="color:var(--violet);">Section 04 · Bucket B (Commissioned Projects, "Locking-Hands" Bridges &amp; Collectives)</div>
+        <h2 class="section-title">5 Multi-Actor Builds to Unlock Corporate Task Data, State Capacity, Verified Hiring &amp; Pre-Layoff Redeployment</h2>
+      </div>
+      <span class="badge badge-violet">Multi-Funder Co-Design · Solves the Biggest Structural Gaps on the Map</span>
+    </div>
+
+    <div class="portfolio-grid" id="bucket-b-container"></div>
+  </section>
+
+  <!-- SECTION 5: FUNDER MATCHMAKER & DILIGENCE PROTOCOL -->
+  <section class="section-block" id="sec-matchmaker">
+    <div class="section-header">
+      <div>
+        <div class="section-num">Section 05 · Co-Funder Matchmaker &amp; Phase 2 Diligence Protocol</div>
+        <h2 class="section-title">Who to Co-Fund With Across the 15 Active Vehicles &amp; Anchor Foundations</h2>
+      </div>
+      <div style="font-size:12px; color:var(--ink-3);">Mapped from Step 4's Funder Registry with Active Signals (<code>LIVE PITCH</code>, <code>ACTIVE VEHICLE</code>, <code>STRATEGY FIT</code>)</div>
+    </div>
+
+    <table class="match-table">
+      <thead>
+        <tr>
+          <th style="width:23%;">Foundation / Co-Funding Vehicle</th>
+          <th style="width:16%;">Active Signal</th>
+          <th style="width:31%;">Natural Portfolio Alignment (Bucket A &amp; Bucket B)</th>
+          <th style="width:30%;">Why They Are the Right Co-Funder Partner</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong><a href="https://www.gitlabfoundation.org/ai-opportunities" target="_blank">GitLab Foundation</a></strong><br>(AI for Economic Opportunity Fund · Matt Zieger)</td>
+          <td><span class="sig-badge sig-vehicle">ACTIVE VEHICLE</span><span class="sig-badge sig-strategy">WORKING GROUP LEAD</span></td>
+          <td>
+            • <strong>Bucket A-04 &amp; Build B-03:</strong> State LMI &amp; College Decision Appliances + Embedded Fellows<br>
+            • <strong>Bucket A-07:</strong> CareerVillage 'Coach' &amp; Worker Radars<br>
+            • <strong>Build B-04:</strong> Verified Work-Sample Hiring Compact
+          </td>
+          <td>Co-architect of the Opportunity AI Labor Data Working Group's <strong>"Anti-$4M-Shelfware / Start From the Decision-Maker"</strong> doctrine; backs CareerVillage, Per Scholas, and high-ROI income-gain demonstration cohorts.</td>
+        </tr>
+        <tr>
+          <td><strong><a href="https://www.gatesfoundation.org/" target="_blank">Gates Foundation</a></strong><br>(Frontier Economic Index &amp; U.S. Postsecondary Mobility)</td>
+          <td><span class="sig-badge sig-vehicle">ACTIVE VEHICLE</span><span class="sig-badge sig-strategy">ANCHOR FUNDER</span></td>
+          <td>
+            • <strong>Bucket A-01 &amp; Build B-01:</strong> Frontier Economic Index &amp; Open Corporate Task API<br>
+            • <strong>Bucket A-02 &amp; Build B-02:</strong> Coleridge ADRF, RIPL &amp; AI Syllabus Diffing<br>
+            • <strong>Bucket A-04:</strong> CCRC Guided Pathways 2.0 &amp; BGI
+          </td>
+          <td>Anchor funder of both the <strong>Frontier Economic Index</strong> (multi-lab task telemetry in Col 1) and the nation's premier community college Guided Pathways &amp; state data infrastructure network (Cols 2 &amp; 6).</td>
+        </tr>
+        <tr>
+          <td><strong><a href="https://www.walmart.org/" target="_blank">Walmart.org</a> &amp; <a href="https://www.uschamberfoundation.org/" target="_blank">U.S. Chamber Foundation</a></strong></td>
+          <td><span class="sig-badge sig-vehicle">ACTIVE VEHICLE</span><span class="sig-badge sig-strategy">STRATEGY FIT</span></td>
+          <td>
+            • <strong>Bucket A-02 &amp; Build B-02:</strong> JEDx Enhanced Wage Records &amp; Credential Engine<br>
+            • <strong>Bucket A-05 &amp; Build B-04:</strong> Opportunity@Work STARs &amp; Work-Sample Verification<br>
+            • <strong>Bucket A-06 &amp; Build B-01:</strong> Retail/Frontline Task-to-Mobility Bridges
+          </td>
+          <td>Longtime anchor funders of <strong>JEDx, Credential Engine, Opportunity@Work, and SkillUp</strong>; uniquely positioned to bring Fortune 500 HRIS vendors (Workday, ADP) into Build B-01.</td>
+        </tr>
+        <tr>
+          <td><strong><a href="https://www.arnoldventures.org/" target="_blank">Arnold Ventures</a> &amp; <a href="https://www.sloan.org/" target="_blank">Alfred P. Sloan Foundation</a></strong></td>
+          <td><span class="sig-badge sig-vehicle">ACTIVE VEHICLE</span><span class="sig-badge sig-strategy">EVIDENCE SPINE</span></td>
+          <td>
+            • <strong>Bucket A-01:</strong> RAISE US (LENS), NBER &amp; Stanford/MIT Econometric Spine<br>
+            • <strong>Bucket A-02 &amp; Build B-02:</strong> State Administrative Data Linkage (Coleridge/RIPL)<br>
+            • <strong>Bucket A-05:</strong> RCT-Verified Sectoral Training (Project QUEST, Per Scholas, MDRC)
+          </td>
+          <td>Premier funders of causal workforce RCTs (MDRC WorkAdvance, Project QUEST) and longitudinal administrative data infrastructure (RAISE US / LENS, Coleridge ADRF, NBER).</td>
+        </tr>
+        <tr>
+          <td><strong><a href="https://www.luminaFoundation.org/" target="_blank">Lumina Foundation</a>, <a href="https://ascendiumeducation.org/" target="_blank">Ascendium</a> &amp; <a href="https://stradaeducation.org/" target="_blank">Strada Education Foundation</a></strong></td>
+          <td><span class="sig-badge sig-vehicle">ACTIVE VEHICLE</span><span class="sig-badge sig-strategy">POSTSECONDARY FIT</span></td>
+          <td>
+            • <strong>Bucket A-04 &amp; Build B-03:</strong> Community College Decision Appliances (CCRC, BGI, JFF, NSC)<br>
+            • <strong>Build B-02:</strong> AI Course Syllabus-to-Wage Outcome Diffing Engine<br>
+            • <strong>Bucket A-02:</strong> Credential Engine CTDL &amp; LER Standards
+          </td>
+          <td>Co-funders of community college workforce alignment, state non-degree credential quality standards, Short-Term Workforce Pell readiness, and Burning Glass / Strada state indices.</td>
+        </tr>
+        <tr>
+          <td><strong><a href="https://www.ballmergroup.org/" target="_blank">Ballmer Group</a>, <a href="https://www.jamesirvine.org/" target="_blank">James Irvine Foundation</a> &amp; <a href="https://www.kauffman.org/" target="_blank">Kauffman Foundation</a></strong></td>
+          <td><span class="sig-badge sig-pitch">LIVE $8.5M PITCH</span><span class="sig-badge sig-vehicle">REGIONAL FIT</span></td>
+          <td>
+            • <strong>Bucket A-05:</strong> Opportunity@Work + Brookings Metro $8.5M Regional Employer Activation<br>
+            • <strong>Bucket A-07 &amp; Build B-05:</strong> Regional "AI Advance-Notice" Joint Training Trusts (Futuro Health, WRTP, CALV)<br>
+            • <strong>Build B-04:</strong> Commuting-Zone Work-Sample Hiring Compacts
+          </td>
+          <td>Place-based economic mobility heavyweights (James Irvine backed <strong>Futuro Health's</strong> $130M healthcare trust and California High Road Training Partnerships; Ballmer backs regional data-to-mobility platforms).</td>
+        </tr>
+        <tr>
+          <td><strong><a href="https://www.jpmorganchase.com/impact" target="_blank">JPMorgan Chase Philanthropy</a>, <a href="https://www.google.org/" target="_blank">Google.org</a> &amp; <a href="https://www.mastercardcenter.org/" target="_blank">Mastercard Center</a></strong></td>
+          <td><span class="sig-badge sig-vehicle">ACTIVE VEHICLE</span></td>
+          <td>
+            • <strong>Bucket A-06 &amp; Build B-01:</strong> Corporate Internal Task-to-Mobility Bridges &amp; Open Task API<br>
+            • <strong>Bucket A-05 &amp; Build B-04:</strong> Per Scholas, Year Up United &amp; AI Apprenticeships (Multiverse)
+          </td>
+          <td>Major corporate philanthropy leaders deploying tens of millions into AI workforce readiness while operating sophisticated internal workforce foresight teams that can anchor Build B-01.</td>
+        </tr>
+        <tr>
+          <td><strong><a href="https://www.fordfoundation.org/" target="_blank">Ford Foundation</a>, <a href="https://www.omidyar.com/" target="_blank">Omidyar Network</a> &amp; <a href="https://www.siegelfamilyendowment.org/" target="_blank">Siegel Family Endowment</a></strong></td>
+          <td><span class="sig-badge sig-strategy">STRATEGY FIT</span><span class="sig-badge sig-vehicle">WORKER POWER FIT</span></td>
+          <td>
+            • <strong>Bucket A-07 &amp; Build B-05:</strong> Labor-Management "AI Advance-Notice" Joint Training Trusts &amp; Worker Radars<br>
+            • <strong>Bucket A-03:</strong> Renaissance Philanthropy + Metaculus Public-Interest Forecasting Hub
+          </td>
+          <td>Core funders of worker voice, collective bargaining innovation (AFL-CIO Tech Institute, CWA, joint training trusts), and public-interest technology infrastructure.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- PHASE 2 DILIGENCE PROTOCOL BOX -->
+    <div style="margin-top:20px; background:var(--surface); border:1.5px solid var(--ink); border-radius:12px; padding:18px 22px;">
+      <div class="section-num" style="color:var(--teal);">Phase 2 Diligence Protocol · Moving From Step 5 Memos to Investment Committee Dockets in 30–60 Days</div>
+      <h3 style="font-size:17px; margin:4px 0 10px;">Three Mandatory Diligence Checks Before Writing Any Labor Market Data Check</h3>
+      <div class="rs-grid" style="margin-top:8px;">
+        <div class="rs-col">
+          <h4>1. The "Matt Zieger Anti-$4M-Shelfware" Check</h4>
+          <p style="font-size:12px; color:var(--ink-2); margin:0;">
+            Ask every data or research proposer: <em>"Who is the exact named decision-maker (State WIOA Director, Community College Dean, Regional Employer Hiring Consortium, or Frontline Worker), what specific quarterly resource-allocation decision will this tool trigger, and have they signed an MOU committing to use it inside their statutory workflow?"</em>
+          </p>
+        </div>
+        <div class="rs-col">
+          <h4>2. The "Dan Restuccia Gate 0b Capacity" Check</h4>
+          <p style="font-size:12px; color:var(--ink-2); margin:0;">
+            Never fund raw data feeds or software seat licenses for public agencies in isolation. Verify that every state or community college grant bundles a <strong>turnkey decision appliance</strong> with <strong>embedded human implementation capacity</strong> (such as a 24-month State/College Data Implementation Fellow).
+          </p>
+        </div>
+        <div class="rs-col">
+          <h4>3. The "Gad Levanon 0.14% Hiring &amp; Wage Verification" Check</h4>
+          <p style="font-size:12px; color:var(--ink-2); margin:0;">
+            Reject employer "skills-based hiring" paper pledges that lack a binding hiring mechanism. Require either a <strong>30-minute work-sample ATS bypass</strong>, an <strong>employer-paid apprenticeship commitment</strong>, or a <strong>6–12 month AI advance-notice redeployment compact</strong>—verified via state UI Enhanced Wage Records.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- SLIDE-OVER EXECUTIVE INVESTMENT MEMO MODAL -->
+<div class="memo-backdrop" id="memo-backdrop" onclick="if(event.target===this)closeMemo()">
+  <div class="memo-modal" id="memo-modal-content"></div>
+</div>
+
+<script>
+const PORTFOLIO_ITEMS = [
+  // ==========================================================================
+  // BUCKET A (7 EXISTING CLUSTERS / MOVING TRAINS TO BACK NOW)
+  // ==========================================================================
+  {
+    id: "bucket-a-01",
+    bucket: "A",
+    code: "BUCKET A-01 · TIER A1 (FLOW A & KNOWLEDGE GAP 1 · TRACK 01)",
+    title: "Multi-Source Frontier AI Task & Payroll Telemetry Commons",
+    lens: "Lens 1 (Working Group Track 01) + AI Stack Root 1 (First-Party Task & Payroll Sensing)",
+    plainNodes: [
+      "Column 1: Frontier AI Task Telemetry, Payroll Micro-Data & Econometric Research (Flow A & Gap 1)",
+      "Column 5: Corporate Enterprise HCM & Payroll Task Sensing (ADP, Gusto, LinkedIn)"
+    ],
+    mapColIds: ["col_1_frontier_task_payroll_telemetry", "col_5_corporate_hcm_and_internal_talent_ai"],
+    orgs: [
+      { name: "Gates Frontier Economic Index & RAISE US (LENS)", orgUrl: "https://www.gatesfoundation.org/", progName: "Multi-Lab Telemetry & Longitudinal AI Labor Consortium", progUrl: "https://www.gatesfoundation.org/" },
+      { name: "Anthropic Economic Index", orgUrl: "https://www.anthropic.com/", progName: "Open O*NET Task Augmentation vs. Automation Telemetry (CC-BY)", progUrl: "https://www.anthropic.com/economic-index" },
+      { name: "Stanford Digital Economy Lab + ADP Research", orgUrl: "https://digitaleconomy.stanford.edu/", progName: "'Canaries in the Coal Mine?' 25M+ Worker Payroll Tracker", progUrl: "https://digitaleconomy.stanford.edu/" },
+      { name: "Yale Budget Lab & MIT FutureTech (Iceberg)", orgUrl: "https://budgetlab.yale.edu/", progName: "Monthly CPS/ACS Macro Tracker & Hidden Task Automation", progUrl: "https://futuretech.mit.edu/" }
+    ],
+    rewiring: {
+      broken: "Public labor statistics (BLS OEWS, 10-year projections, O*NET surveys) lag workplace reality by 18–36 months and measure broad job titles rather than tasks—missing both silent within-role task hollowing and the -13% to -20% contraction in entry-level hiring for 22–25-year-olds in AI-exposed occupations.",
+      rewired: "Pools first-party frontier AI usage telemetry (Anthropic Economic Index, OpenAI Economic Research) with high-frequency payroll micro-data covering 25M+ workers (Stanford DEL + ADP, Gusto SMB) inside open research consortia (Gates Frontier Economic Index, RAISE US / LENS, Yale Budget Lab)—publishing monthly task-level augmentation vs. automation and age-stratified hiring velocity.",
+      bridge: "First-Party LLM Logs + 25M Payroll Records (Col 1) → Open Monthly Sub-State & Entry-Rung Telemetry Feed → State & College Decision Appliances (Col 6)"
+    },
+    counterfactual: {
+      faster: "Compresses task-displacement and entry-level hiring detection from an 18–36 month federal survey lag to a 30-day high-frequency telemetry cycle.",
+      cheaper: "Eliminates millions in redundant foundation-commissioned macro exposure reports by funding one shared open-access telemetry commons.",
+      scale: "Covers 100% of U.S. O*NET occupational tasks and 25M+ private-sector payroll records with open CC-BY downloads for states, colleges, and researchers."
+    },
+    memo: {
+      problem: "When generative AI and agentic workflows enter a firm, companies rarely announce 'AI layoffs'—instead, they quietly rewrite internal task bundles and freeze entry-level hiring for 22–25-year-olds (-13% to -20% in high-exposure roles, per Brynjolfsson, Chandar & Chen 2025). Traditional job-posting scrapers miss inside-the-firm task changes, and federal BLS surveys arrive years too late.",
+      solution: "Co-fund and harmonize the emerging Multi-Source Task & Payroll Telemetry Commons: (1) back the Gates Foundation Frontier Economic Index and RAISE US (LENS) consortium to unify first-party telemetry across frontier labs (Anthropic Economic Index, OpenAI, Microsoft) and payroll processors (Stanford DEL + ADP, Gusto); and (2) fund dedicated 'Sub-State & Entry-Ladder API Translation Grants' so this telemetry is published not just as national academic PDFs, but as quarterly Commuting-Zone and 6-digit SOC/CIP feeds consumable by community colleges and state workforce boards.",
+      whyPhilanthropy: "Individual AI labs only see their own model traffic, and commercial payroll vendors monetize data for Wall Street hedge funds rather than public workforce boards. Philanthropic co-funding creates neutral governance, multi-lab pooling, and open public-good APIs.",
+      ticket: "$1.5M – $5.0M over 24–36 months (into RAISE US / LENS, Gates Frontier Economic Index, or university telemetry translation grants)",
+      metric: "Monthly publication of harmonized multi-lab task augmentation/automation indices + sub-state entry-level hiring velocity feeds ingested by >=15 state/college systems.",
+      sources: [
+        { title: "Brynjolfsson, Chandar & Chen (Stanford DEL / ADP 2025) — Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of AI", url: "https://digitaleconomy.stanford.edu/" },
+        { title: "Handa et al. (Anthropic 2025–2026) — The Anthropic Economic Index: Tracking AI Usage Across Occupational Tasks", url: "https://www.anthropic.com/economic-index" },
+        { title: "Yale Budget Lab (2025–2026) — Evaluating the Impact of AI on the Labor Market", url: "https://budgetlab.yale.edu/" }
+      ]
+    }
+  },
+  {
+    id: "bucket-a-02",
+    bucket: "A",
+    code: "BUCKET A-02 · TIER A1 (GATE 0a & TOC 01/07 · TRACK 02)",
+    title: "State UI Enhanced Wage Records (EWR), Cloud Administrative Enclaves & LER Plumbing",
+    lens: "Lens 1 (Working Group Track 02) + AI Stack Root 2 (State Admin Enclaves & Wage Verification)",
+    plainNodes: [
+      "Column 2: Public Statistical Spine, Enhanced Wage Records & Cloud Enclaves (Gate 0a)",
+      "Column 6: State LMI & Community College Outcome Verification (Flow B)"
+    ],
+    mapColIds: ["col_2_admin_wage_enclaves_and_surveys", "col_6_state_and_college_decision_appliances"],
+    orgs: [
+      { name: "NASWA / NLx & U.S. Chamber Foundation (JEDx)", orgUrl: "https://www.naswa.org/", progName: "Enhanced Wage Record (EWR) & Jobs/Employment Data Exchange", progUrl: "https://www.uschamberfoundation.org/solutions/workforce-development-and-training/jobs-and-employment-data-exchange-jedx" },
+      { name: "Coleridge Initiative (ADRF)", orgUrl: "https://coleridgeinitiative.org/", progName: "Administrative Data Research Facility (30+ States Cloud Enclave)", progUrl: "https://coleridgeinitiative.org/adrf/" },
+      { name: "Research Improving People's Lives (RIPL)", orgUrl: "https://ripl.org/", progName: "Cloud-Native State Longitudinal Data & AI Career Infrastructure", progUrl: "https://ripl.org/" },
+      { name: "Credential Engine (CTDL) & 1EdTech", orgUrl: "https://credentialengine.org/", progName: "Credential Transparency Description Language & LER Standards", progUrl: "https://credentialengine.org/" }
+    ],
+    rewiring: {
+      broken: "In ~38 states, quarterly Unemployment Insurance (UI) wage filings record only quarterly dollars earned—with ZERO occupational title (SOC), hours worked, or work location (Gate 0a)—making it impossible to verify whether a community college graduate actually landed an AI-resilient job in their field of study.",
+      rewired: "Unlocks Gate 0a by scaling standardized Enhanced Wage Records (NASWA + U.S. Chamber JEDx) paired with FedRAMP-authorized cross-state cloud enclaves (Coleridge ADRF, RIPL) and machine-readable credential schemas (Credential Engine CTDL)—linking training completions directly to verified occupation and 6/12-month earnings.",
+      bridge: "Raw State UI Quarterly Filings → JEDx Enhanced Wage Record + Coleridge/RIPL Cloud Enclave (Col 2) → Verified Program ROI Scorecards (Col 6)"
+    },
+    counterfactual: {
+      faster: "Cuts cross-state education-to-wage linkage setup from 24 months of bespoke legal MOUs to 60–90 days inside Coleridge ADRF's pre-approved enclave.",
+      cheaper: "Reduces employer and state reporting friction by aligning payroll software exports directly with the U.S. Chamber JEDx / NASWA schema.",
+      scale: "Expands occupational + hours-worked wage record coverage from a handful of pioneer states (WA, IN, SC, LA) toward a 25–35 state national spine."
+    },
+    memo: {
+      problem: "Even if frontier AI telemetry tells us which tasks are shifting, the public workforce system cannot close its balancing loop unless states know which training programs actually lead to higher-wage employment. Yet ~38 states still collect 1970s-style UI wage records that lack occupational codes (SOC) and hours worked, while FERPA/statutory silos lock education and wage records in separate state agencies (Gate 0a).",
+      solution: "Back the proven administrative data plumbing stack in Column 2: (1) fund NASWA and the U.S. Chamber of Commerce Foundation (JEDx) to provide state technical assistance and payroll-vendor connectors that add occupational SOC codes, hours worked, and job location to quarterly state UI filings; (2) expand Coleridge Initiative's Administrative Data Research Facility (ADRF) and RIPL's state cloud infrastructure so states can link community college, WIOA, and wage records across state borders; and (3) require Credential Engine's open CTDL schema so every state's credential catalog is machine-readable.",
+      whyPhilanthropy: "Federal statistical budgets (BLS/NCES) are flat or shrinking in real terms, and state legislatures rarely fund cross-state data standards or multi-state cloud enclaves without philanthropic catalytic matching grants (as Arnold Ventures, Walmart.org, and Gates have demonstrated).",
+      ticket: "$1.0M – $3.5M over 24 months",
+      metric: "Number of additional states adopting JEDx/Enhanced Wage Record fields and linking postsecondary/WIOA completions to occupational earnings inside Coleridge ADRF / RIPL.",
+      sources: [
+        { title: "Coleridge Initiative — Administrative Data Research Facility (ADRF) Multi-State Enclave", url: "https://coleridgeinitiative.org/adrf/" },
+        { title: "U.S. Chamber of Commerce Foundation & NASWA — Jobs and Employment Data Exchange (JEDx) & Enhanced Wage Records", url: "https://www.uschamberfoundation.org/" },
+        { title: "Credential Engine — Credential Transparency Description Language (CTDL) Registry", url: "https://credentialengine.org/" }
+      ]
+    }
+  },
+  {
+    id: "bucket-a-03",
+    bucket: "A",
+    code: "BUCKET A-03 · TIER A1 (LOOP B1 & TOC 04 · TRACK 03)",
+    title: "Continuous Probabilistic Labor Forecasting Hub & Sectoral Task Tipping-Point Models",
+    lens: "Lens 1 (Working Group Track 03) + AI Stack Root 3 (Continuous Calibrated Forecasting)",
+    plainNodes: [
+      "Column 3: Probabilistic Forecasting Tournaments & Task-Exposure Models (Loop B1)",
+      "Column 6: Community College & State LMI Curriculum Horizon Scanning (Flow B)"
+    ],
+    mapColIds: ["col_3_probabilistic_foresight_and_exposure", "col_6_state_and_college_decision_appliances"],
+    orgs: [
+      { name: "Renaissance Philanthropy + Metaculus", orgUrl: "https://www.renaissancephilanthropy.org/", progName: "Labor Automation Forecasting Hub (Continuous Tournaments)", progUrl: "https://www.metaculus.com/" },
+      { name: "Brookings Institution (Metro) + Upjohn Institute", orgUrl: "https://www.brookings.edu/program/brookings-metro/", progName: "Generative AI Task-Exposure & Regional Workforce Playbooks", progUrl: "https://www.upjohn.org/" },
+      { name: "Felten/Raj/Seamans (AIOE) & OECD PIAAC", orgUrl: "https://github.com/AIOE-Data/AIOE", progName: "Open AI Occupational Exposure Benchmark & Task Skill Baselines", progUrl: "https://www.oecd.org/" }
+    ],
+    rewiring: {
+      broken: "BLS 10-Year Occupational Employment Projections assume fixed historical production functions and update slowly—missing non-linear AI capability jumps (e.g., multimodal customer-service voice agents, coding agents, medical scribing/coding automation) until after regional workers are already displaced.",
+      rewired: "Replaces static 10-year point extrapolations with continuous, Brier-score-calibrated probabilistic forecasting tournaments (Renaissance Philanthropy + Metaculus Labor Automation Forecasting Hub) paired with Brookings Metro & Upjohn Institute's regional occupational translation—emitting quarterly 12–36 month task-displacement and new-task-creation probability distributions.",
+      bridge: "AI Capability Evals + Task Telemetry → Metaculus Calibrated Forecasting Hub + Brookings/Upjohn Translation (Col 3) → Quarterly Curriculum Early-Warning Alerts (Col 6)"
+    },
+    counterfactual: {
+      faster: "Updates occupational task-automation probability distributions within 7–14 days of any new frontier AI model release (vs. 2–10 year survey cycles).",
+      cheaper: "Delivers calibrated multi-sector foresight across 50+ high-risk occupational clusters for <$1.5M/yr.",
+      scale: "Equips 1,100+ community colleges and 50 state workforce boards with open quarterly early-warning alerts on which specific course modules face near-term AI obsolescence."
+    },
+    memo: {
+      problem: "A community college curriculum committee takes 12–24 months to design or overhaul a 2-year degree program. If they rely on historical job postings or 2-year-old wage surveys, they risk training low-income adults for junior coding, paralegal, medical billing, or customer-support tasks that frontier AI agents will automate before the student graduates (Loop B1 Delay Trap).",
+      solution: "Scale the Renaissance Philanthropy + Metaculus Labor Automation Forecasting Hub in direct partnership with Brookings Metro and the W.E. Upjohn Institute: (1) run continuous calibrated forecasting tournaments tracking specific measurable labor and task milestones (e.g., '% of Tier-1 healthcare claims coding handled autonomously by AI by Q4 2027', 'entry-level software QA vs. AI-orchestration job-posting ratio across top 25 MSAs'); and (2) fund Brookings Metro and Upjohn to translate those raw probability curves into quarterly 'Curriculum Keep / Pivot / Sunset Alerts' for community college deans and sectoral training providers.",
+      whyPhilanthropy: "Commercial tech analysts (Gartner, Forrester) charge $50,000+/yr for uncalibrated corporate hype reports and never score their past predictions. Calibrated public-interest forecasting tournaments are a pure philanthropic public good.",
+      ticket: "$750K – $2.5M over 24 months",
+      metric: "Calibration accuracy (Brier score) on 12- and 24-month labor milestones & number of community college/sectoral systems subscribing to quarterly foresight alerts.",
+      sources: [
+        { title: "Renaissance Philanthropy & Metaculus (2025–2026) — Labor Automation Forecasting Hub", url: "https://www.renaissancephilanthropy.org/" },
+        { title: "Muro, Maxim & Whiton (Brookings Metro & Upjohn Institute) — AI, Task Exposure, and Regional Workforce Preparedness", url: "https://www.brookings.edu/program/brookings-metro/" },
+        { title: "Felten, Raj & Seamans (2021/2023) — AI Occupational Exposure (AIOE) Methodology", url: "https://github.com/AIOE-Data/AIOE" }
+      ]
+    }
+  },
+  {
+    id: "bucket-a-04",
+    bucket: "A",
+    code: "BUCKET A-04 · TIER A1 (GATE 0b & FLOW B · TRACK 04 · DECISION-MAKERS 1 & 3)",
+    title: "State LMI & Community College Turnkey Decision Appliances + Embedded Capacity TA",
+    lens: "Lens 1 (Working Group Track 04: Restuccia & Zieger Convergence) + AI Stack Root 4 (Decision Appliances)",
+    plainNodes: [
+      "Column 6: State LMI & Community College Turnkey Decision Appliances (Gate 0b & Flow B)",
+      "Column 4: Draining the $4M Unlinked Exposure Dashboard Graveyard (Stock 2)"
+    ],
+    mapColIds: ["col_6_state_and_college_decision_appliances", "col_4_scraped_rtlmi_and_unlinked_portals"],
+    orgs: [
+      { name: "Burning Glass Institute (BGI)", orgUrl: "https://www.burningglassinstitute.org/", progName: "State Workforce & Postsecondary Program Alignment Decision Tools", progUrl: "https://www.burningglassinstitute.org/" },
+      { name: "CCRC (Teachers College) + Miami Dade / Maricopa / Ivy Tech", orgUrl: "https://ccrc.tc.columbia.edu/", progName: "Guided Pathways 2.0 & AI Curriculum-to-Labor Alignment Incubator", progUrl: "https://ccrc.tc.columbia.edu/" },
+      { name: "Jobs for the Future (JFF) & National Skills Coalition (NSC)", orgUrl: "https://www.jff.org/", progName: "Center for AI & Future of Work + State WIOA/Short-Term Pell Network", progUrl: "https://nationalskillscoalition.org/" },
+      { name: "Skillful (Markle) / Results for America", orgUrl: "https://results4america.org/", progName: "Skillful State Network (20+ Governors' Workforce & Data Labs)", progUrl: "https://results4america.org/" }
+    ],
+    rewiring: {
+      broken: "Well-meaning funders spend $4M building glossy national 'AI exposure scorecards' (Column 4 / Stock 2), while understaffed State LMI shops and Community College Deans lack both the data-engineering bandwidth (Gate 0b) and the workflow-embedded tools needed to decide which WIOA training programs to fund or which course syllabi to update.",
+      rewired: "Drains the Column 4 dashboard graveyard into Column 6 (State & College Turnkey Decision Appliances): pairs Burning Glass Institute, CCRC Guided Pathways + AI Incubator Colleges (Miami Dade, Maricopa, Ivy Tech, Houston, Foothill-De Anza), and RIPL with hands-on state policy and implementation networks (JFF, National Skills Coalition, Skillful / Results for America).",
+      bridge: "Unlinked $4M Exposure Dashboards (Col 4) → Workflow-Embedded WIOA ETPL & College Curriculum Appliances + State TA (Col 6) → Realigned Public Training Dollars"
+    },
+    counterfactual: {
+      faster: "Compresses community college syllabus-to-labor gap audits and state WIOA Eligible Training Provider List (ETPL) reviews from 24 months to <30 days.",
+      cheaper: "Replaces $500k+ custom consulting studies per college system with shared open decision appliances across 20+ state networks.",
+      scale: "Redirects billions in public WIOA, Perkins V, and Workforce Pell funding away from obsolete credentials and into verified high-mobility pathways across 20+ states."
+    },
+    memo: {
+      problem: "In the Opportunity AI Working Group, Matt Zieger (GitLab Foundation) and Dan Restuccia (Burning Glass Institute) diagnosed the exact same trap from two angles: Zieger warned that funders repeatedly spend millions on static labor data dashboards with no named buyer or action trigger ('the $4M shelfware trap'), while Restuccia emphasized that state workforce agencies and community colleges are severely under-resourced at Gate 0b—even when good data exists, they lack the staff capacity and decision tools to translate it into WIOA training approvals or curriculum updates.",
+      solution: "Fund the 'State LMI & Community College Decision Appliance + Capacity TA' cluster in Column 6: (1) back Burning Glass Institute and RIPL to deploy turnkey WIOA Eligible Training Provider List (ETPL) and program-ROI decision appliances inside state workforce agencies; (2) fund CCRC (Columbia University) alongside leading practitioner colleges (Miami Dade College, Maricopa, Ivy Tech, Foothill-De Anza) to scale 'Guided Pathways 2.0' syllabus-to-labor alignment workflows; and (3) fund National Skills Coalition, JFF, and Results for America (Skillful State Network) to embed state policy and implementation capacity.",
+      whyPhilanthropy: "State procurement rules make it nearly impossible for understaffed state LMI agencies or public 2-year colleges to co-design modern AI decision tools or hire data fellows without catalytic philanthropic support.",
+      ticket: "$1.5M – $4.0M over 24 months",
+      metric: "Number of state workforce boards and community college systems actively using decision appliances to reallocate WIOA ETPL / Perkins / Pell dollars and update course syllabi.",
+      sources: [
+        { title: "Opportunity AI Labor Data Working Group (2026) — Matt Zieger (GitLab Foundation) & Dan Restuccia (Burning Glass Institute)", url: "https://www.burningglassinstitute.org/" },
+        { title: "Community College Research Center (CCRC) — Redesigning America's Community Colleges & Guided Pathways", url: "https://ccrc.tc.columbia.edu/" },
+        { title: "National Skills Coalition & Jobs for the Future — State Workforce Data & WIOA Modernization", url: "https://nationalskillscoalition.org/" }
+      ]
+    }
+  },
+  {
+    id: "bucket-a-05",
+    bucket: "A",
+    code: "BUCKET A-05 · TIER A1 (FLOW C & LOOPS R1/R3 · TRACK 05 · DECISION-MAKER 2)",
+    title: "Regional Commuting-Zone Employer Activation & Sectoral Entry-Ladder Compacts",
+    lens: "Lens 1 (Working Group Track 05: Opportunity@Work + Brookings $8.5M Pitch) + Lens 2 (Countering -13% Junior Freeze)",
+    plainNodes: [
+      "Column 7: Regional Sectoral Compacts, Entry-Role Redesign & Work-Sample Verification (Flow C)",
+      "Column 6: Community College & Sectoral Training Curriculum Co-Design (Flow B)"
+    ],
+    mapColIds: ["col_7_sectoral_entry_ladder_and_verification", "col_6_state_and_college_decision_appliances"],
+    orgs: [
+      { name: "Opportunity@Work + Brookings Metro", orgUrl: "https://opportunityatwork.org/", progName: "$8.5M Regional Employer Activation & STARs Mobility (4–6 Metros)", progUrl: "https://www.brookings.edu/program/brookings-metro/" },
+      { name: "Per Scholas", orgUrl: "https://perscholas.org/", progName: "AI-Ready Tech Training Across 25+ Cities ($0 Tuition · 85%+ Grad)", progUrl: "https://perscholas.org/" },
+      { name: "Project QUEST & Year Up United", orgUrl: "https://questsa.org/", progName: "14-Year RCT-Proven Sectoral Training (+$5,000+/yr) & Internships", progUrl: "https://www.yearupunited.org/" },
+      { name: "WorkAdvance (MDRC / Towards Employment)", orgUrl: "https://www.mdrc.org/work/publications/workadvance", progName: "Dual-Customer Sectoral Placement & Advancement Model", progUrl: "https://www.mdrc.org/" }
+    ],
+    rewiring: {
+      broken: "Even when labor data correctly identifies growing AI-augmented roles, regional employers rarely act on public reports—instead, HR departments slap 'AI skills + Bachelor's degree + 3 years experience' onto entry-level job ads (Loop R1 Credential Inflation) while freezing junior hiring (-13% to -20%, Loop R3), and corporate skills-based hiring pledges change actual hiring on <0.14% of jobs.",
+      rewired: "Translates sub-state labor data directly into committed regional employer hiring compacts in Column 7: backs the Opportunity@Work + Brookings Metro $8.5M Regional Employer Activation initiative alongside RCT-proven sectoral intermediaries (Per Scholas, Project QUEST, Year Up United, WorkAdvance) to co-design AI-augmented entry-level 'apprentice/orchestrator' roles with regional employers.",
+      bridge: "Regional Commuting-Zone Task & Wage Diagnostics → Employer Activation Compact & Sectoral Intermediaries (Col 7) → Committed Entry-Level Hiring & Wage Gains (Stock 3)"
+    },
+    counterfactual: {
+      faster: "Shortens curriculum-to-employer-hiring iteration loops in target metro areas from 18–24 months to quarterly employer co-design sprints.",
+      cheaper: "Avoids training workers for phantom job postings by securing binding regional employer interview and hiring commitments before cohorts launch.",
+      scale: "Activates 100+ anchor employers across 4–6 regional commuting zones and scales sectoral training pipelines serving 15,000+ STARs and non-degreed workers annually."
+    },
+    memo: {
+      problem: "Gad Levanon and the Burning Glass Institute documented a sobering truth in 2024: despite hundreds of high-profile corporate 'skills-based hiring' and 'tear the paper ceiling' announcements, removing degree requirements on paper changed actual hiring behavior on fewer than 1 in 700 jobs (0.14% net shift). Worse, as AI automates routine junior tasks, employers are cutting entry-level hiring for 22–25-year-olds by 13%–20% (Stanford/ADP 2025). Labor data alone never changes employer hiring—only structured regional intermediaries that sit at the table with employers to redesign entry roles and pre-vet candidates do.",
+      solution: "Co-fund the Column 7 Regional Employer Activation & Sectoral Intermediary cluster: (1) back the live $8.5M Opportunity@Work + Brookings Metro proposal ('Turning Labor Market Data into Action across 4–6 Regional Commuting Zones'), which pairs Brookings Metro's sub-state occupational mobility diagnostics with Opportunity@Work's employer activation teams; and (2) provide AI-era curriculum & employer-compact expansion capital to the gold-standard sectoral intermediaries proven in MDRC/J-PAL RCTs—Per Scholas (refactoring IT support, cybersecurity, and cloud tracks for AI agents across 25+ cities), Project QUEST San Antonio ($5,000+/yr sustained earnings gains over 14 years), Year Up United, and WorkAdvance sites.",
+      whyPhilanthropy: "Individual mid-market employers in a metro commuting zone face a collective-action problem: no single firm wants to pay the upfront coordination cost of redesigning entry-level AI apprenticeship roles alone. Philanthropic funding for the regional intermediary unlocks employer co-investment.",
+      ticket: "$2.0M – $8.5M over 24–36 months (including co-funding the $8.5M Opportunity@Work + Brookings Metro regional pilot)",
+      metric: "Verified non-degreed (STARs) and early-career hire rates, 12-month retention, and net annual wage gains ($5,000+/yr benchmark) across participating regional employers.",
+      sources: [
+        { title: "Opportunity@Work & Brookings Metro (2025–2026) — Regional Commuting-Zone Employer Activation Pitch ($8.5M)", url: "https://opportunityatwork.org/" },
+        { title: "Burning Glass Institute & Harvard Business School (2024) — Skills-Based Hiring: The Long Road from Pronouncements to Practice (0.14% Shift)", url: "https://www.burningglassinstitute.org/" },
+        { title: "Roder & Elliott (Economic Mobility Corporation 2023) — Project QUEST 14-Year Randomized Controlled Trial Impact", url: "https://economicmobilitycorp.org/" }
+      ]
+    }
+  },
+  {
+    id: "bucket-a-06",
+    bucket: "A",
+    code: "BUCKET A-06 · TIER A2 (CORPORATE PRACTITIONER BRIDGES · COL 5 ↔ COLS 6 & 7)",
+    title: "Corporate Internal Task-to-Mobility Practitioner Bridges & AI Apprenticeships",
+    lens: "Lens 2 (Applying Corporate HCM & Internal Reskilling Data to Frontline Upward Mobility) + AI Stack Root 1 & 5",
+    plainNodes: [
+      "Column 5: Corporate Enterprise HCM, Internal Talent AI & Reskilling Practitioners (Inside-Firm Flow B/C)",
+      "Column 7: Registered AI Apprenticeships & Debt-Free Employer Tuition Pathways (Flow C)"
+    ],
+    mapColIds: ["col_5_corporate_hcm_and_internal_talent_ai", "col_7_sectoral_entry_ladder_and_verification"],
+    orgs: [
+      { name: "Guild & Employer Tuition Compacts (Walmart, Target, Lowe's)", orgUrl: "https://www.guild.com/", progName: "Debt-Free Frontline-to-AI/Tech Internal Mobility Marketplace", progUrl: "https://corporate.walmart.com/about/working-at-walmart/live-better-u" },
+      { name: "Multiverse", orgUrl: "https://www.multiverse.io/", progName: "Applied AI & Data Apprenticeships (20,000+ Apprentices)", progUrl: "https://www.multiverse.io/" },
+      { name: "IBM SkillsBuild & Accenture LearnVantage", orgUrl: "https://skillsbuild.org/", progName: "Open AI Credentials + Community College & CBO Partnerships", progUrl: "https://skillsbuild.org/" },
+      { name: "JPMorgan Chase Workforce Foresight & Workday JEDx", orgUrl: "https://www.jpmorganchase.com/impact/workforce-readiness", progName: "Internal Task-to-Reskilling Playbooks & Open JEDx Standards", progUrl: "https://www.workday.com/" }
+    ],
+    rewiring: {
+      broken: "The most granular, real-time labor data and AI reskilling architectures in the world sit locked inside Fortune 500 HRIS and Internal Talent Marketplaces (Column 5: Workday, Eightfold, SkyHive, ServiceNow, JPMC, Walmart)—serving internal corporate workers while public community colleges and low-income external jobseekers are left looking at stale scraped job ads.",
+      rewired: "Bridges Column 5 corporate practitioners directly with public and nonprofit training ecosystems (Columns 6 & 7): expands earn-and-learn AI apprenticeships (Multiverse) and debt-free frontline mobility pathways (Guild, Walmart Live Better U, IBM SkillsBuild) to source from regional community colleges and sectoral CBOs, while publishing open corporate task-redesign playbooks.",
+      bridge: "Internal Corporate Task Graphs & Reskilling Academies (Col 5) → Open Curriculum & Apprenticeship Bridges → Frontline & Non-Degreed Upward Mobility (Col 7)"
+    },
+    counterfactual: {
+      faster: "Gives community colleges and sectoral trainers direct access to the exact AI workflow curricula Fortune 500 employers are deploying internally today (0-month lag).",
+      cheaper: "Leverages billions in existing corporate tuition-assistance (Guild / Live Better U) and employer-paid apprenticeship wages (Multiverse) rather than relying solely on philanthropy.",
+      scale: "Opens verified internal corporate mobility pathways to hundreds of thousands of frontline retail, banking, logistics, and healthcare workers."
+    },
+    memo: {
+      problem: "When we expanded our Step 4 map to include corporate practitioners generating and applying labor data, a massive asymmetry jumped out: large enterprises like Walmart (1.6M U.S. associates), JPMorgan Chase (300k employees), Accenture, and IBM—powered by platforms like Workday Skills Cloud, Eightfold AI, ServiceNow, Guild, and Multiverse—are already running closed-loop internal systems that sense task automation and immediately route incumbent workers into paid AI upskilling. How can philanthropy connect low-income external jobseekers and public community colleges into those high-velocity corporate pipelines?",
+      solution: "Fund public-private 'Corporate Practitioner-to-Community Bridges' across Column 5 and Columns 6–7: (1) co-fund regional 'Pre-Apprenticeship-to-Multiverse / Guild On-Ramps' where community colleges and sectoral CBOs (Per Scholas, Year Up) prepare low-income young adults (ages 18–25) directly for employer-paid AI & data apprenticeships; (2) partner with JPMorgan Chase Global Philanthropy, Walmart.org, and IBM SkillsBuild to publish open 'Internal Task Redistribution Benchmarks' showing how leading employers redesign entry-level roles around AI; and (3) back Workday and ADP's participation in the U.S. Chamber JEDx open data exchange.",
+      whyPhilanthropy: "Corporate L&D teams optimize for their existing incumbent workforce; philanthropic bridging capital pays for the community college/CBO connectors and open-access translation needed to bring external low-income workers and small/mid-sized employers into the loop.",
+      ticket: "$1.0M – $3.0M over 24 months",
+      metric: "Number of low-income external candidates and incumbent frontline workers advancing into AI-augmented roles via corporate apprenticeship and tuition bridges.",
+      sources: [
+        { title: "Guild & Walmart Live Better U — Frontline Internal Mobility & Debt-Free Career Pathways", url: "https://www.guild.com/" },
+        { title: "Multiverse — Applied AI & Data Apprenticeships for Non-Degreed Talent", url: "https://www.multiverse.io/" },
+        { title: "JPMorgan Chase — Global Workforce Readiness & Skills-Based Economy Philanthropy", url: "https://www.jpmorganchase.com/impact/workforce-readiness" }
+      ]
+    }
+  },
+  {
+    id: "bucket-a-07",
+    bucket: "A",
+    code: "BUCKET A-07 · TIER A1 (GATE 0c & LOOP R2 · TRACK 06 · DECISION-MAKER 4)",
+    title: "Labor-Management 'AI Advance-Notice' Joint Training Trusts & Symmetric Worker Skill Radars",
+    lens: "Lens 3A (#1 Philanthropic Desert in Column 8) + AI Stack Root 4 & 5 (Worker Radars & Pre-Layoff Redeployment)",
+    plainNodes: [
+      "Column 8: 'AI Advance-Notice' Joint Training Trusts & Symmetric Worker Skill Radars (Gate 0c & Loop R2)",
+      "Column 5: Binding Employer Procurement Telemetry to Pre-Layoff Worker Redeployment (Flow C)"
+    ],
+    mapColIds: ["col_8_advance_notice_trusts_and_worker_radars", "col_5_corporate_hcm_and_internal_talent_ai"],
+    orgs: [
+      { name: "Kaiser Permanente — SEIU-UHW Ben Hudnall Trust & Futuro Health", orgUrl: "https://www.bhmt.org/", progName: "6–12 Mo AI Advance-Notice Redeployment & $130M Allied Health Pipeline", progUrl: "https://futurohealth.org/" },
+      { name: "Culinary Academy of Las Vegas (CALV — UNITE HERE Local 226)", orgUrl: "https://www.theculinaryacademy.org/", progName: "Contractual Tech Advance-Notice & Paid Incumbent Upskilling Trust", progUrl: "https://www.theculinaryacademy.org/" },
+      { name: "WRTP | BIG STEP & AFL-CIO Technology Institute", orgUrl: "https://wrtp.org/", progName: "Employer-Driven Pre-Apprenticeship & Worker-Centered AI Bargaining Lab", progUrl: "https://aflcio.org/tech-institute" },
+      { name: "CareerVillage ('Coach') & SkillUp Coalition", orgUrl: "https://www.careervillage.org/", progName: "Free AI Career Coach (100+ Partners) & Frontline Worker Navigation", progUrl: "https://www.skillup.org/" }
+    ],
+    rewiring: {
+      broken: "Frontline call-center, clerical, administrative, healthcare, and hospitality workers are the absolute last to know their tasks are being automated (Gate 0c Asymmetric Information Opacity). By the time a worker enters the public WIOA system, they have already been laid off—triggering the documented -15% to -30% permanent earnings scar of post-layoff dislocation.",
+      rewired: "Activates the most powerful pre-displacement balancing loop in labor history (Column 8 / Loop R2): scales Labor-Management 'AI Advance-Notice' Joint Training Trusts (Kaiser-SEIU Ben Hudnall Trust, Futuro Health, Culinary Academy CALV, WRTP | BIG STEP, CWA) where employers legally share AI procurement roadmaps 6–12 months BEFORE deployment, triggering paid on-the-clock retraining into growing internal roles—paired with open worker skill radars (CareerVillage Coach, SkillUp).",
+      bridge: "6–12 Month Employer AI Procurement Advance Notice → Joint Training Trust + Paid On-the-Clock Retraining (Col 8) → 0-Layoff Internal Redeployment (Stock 3)"
+    },
+    counterfactual: {
+      faster: "Starts worker retraining 6 to 12 months BEFORE an AI system goes live in production (eliminating the post-layoff unemployment gap entirely).",
+      cheaper: "Avoids the -15% to -30% lifetime earnings loss of post-layoff job displacement and saves employers $15,000–$30,000 per worker in severance and turnover costs.",
+      scale: "Protects hundreds of thousands of incumbent healthcare, hospitality, telecom, and public-sector clerical workers while equipping 1M+ unrepresented workers with free AI career navigation (CareerVillage Coach / SkillUp)."
+    },
+    memo: {
+      problem: "Across our entire 8-column landscape, Column 8 (Labor-Management 'AI Advance-Notice' Joint Training Trusts & Worker Skill Radars) is the #1 philanthropic desert—receiving only 1 out of 15 mapped philanthropic co-funding vehicles—even though historical pre-2023 evidence (Jacobson, LaLonde & Sullivan 1993; Kochan et al. MIT 2009; Osterman 2020) proves that post-layoff retraining almost never restores lost wages, whereas pre-displacement advance notice + paid internal redeployment preserves 100% of worker earnings and benefits.",
+      solution: "Launch a dedicated funding stream backing Column 8 across two tracks: (1) Labor-Management 'AI Advance-Notice' Joint Training Trusts: fund the National Center for Healthcare Apprenticeships / Ben Hudnall Memorial Trust (Kaiser-SEIU), Futuro Health, the Culinary Academy of Las Vegas (CALV), WRTP | BIG STEP, and the AFL-CIO Technology Institute to codify and export their '6–12 Month Technology Advance-Notice + Paid Redeployment' playbooks into new sectors (healthcare revenue-cycle/billing, municipal/state clerical workers, telecom/customer support, and regional hospitality); and (2) Symmetric Worker Skill Radars for Unrepresented Workers: back CareerVillage ('Coach') and the SkillUp Coalition to embed live local task-exposure alerts and verified high-ROI training links directly into free mobile tools used by non-union frontline workers.",
+      whyPhilanthropy: "Existing joint training trusts are funded by cents-per-hour collective bargaining contributions restricted to their specific signatory employers. They have zero unrestricted budget to document, open-source, or replicate their 'AI Advance-Notice' architecture for other regions and sectors without philanthropic support.",
+      ticket: "$1.5M – $4.0M over 24–36 months",
+      metric: "Number of workers transitioned via 6–12 month advance-notice internal redeployment with >=100% wage retention + active frontline worker transitions via CareerVillage/SkillUp.",
+      sources: [
+        { title: "Kochan et al. (MIT / Health Affairs 2009) & Ben Hudnall Memorial Trust — Kaiser Permanente Labor-Management Partnership & Technology Redeployment", url: "https://www.bhmt.org/" },
+        { title: "Culinary Academy of Las Vegas (UNITE HERE Local 226) — Contractual Technology Advance-Notice & Joint Training Trust", url: "https://www.theculinaryacademy.org/" },
+        { title: "CareerVillage ('Coach') & SkillUp Coalition — AI-Powered Career Navigation for Frontline Workers", url: "https://www.careervillage.org/" }
+      ]
+    }
+  },
+
+  // ==========================================================================
+  // BUCKET B (5 COMMISSIONED BUILDS, LOCKING-HANDS BRIDGES & COLLECTIVES)
+  // ==========================================================================
+  {
+    id: "bucket-b-01",
+    bucket: "B",
+    code: "COMMISSIONED BUILD B-01 · OPENING THE CORPORATE BLACK BOX (COL 5 + COL 1 → COL 2 & COL 6)",
+    title: "The 'Open Inside-the-Firm Task & Entry-Ladder API' Corporate Data Philanthropy Compact",
+    lens: "Lens 1 (Locking Hands Between Corporate HCM Giants, Frontier Labs & Public Enclaves to Solve Knowledge Gap 1)",
+    plainNodes: [
+      "Column 5: Corporate Enterprise HCM & Payroll Task Sensing (Workday, ADP, ServiceNow, Eightfold, Gusto)",
+      "Column 1: Frontier AI Lab Task Telemetry (Anthropic Economic Index, OpenAI, Stanford DEL)",
+      "Column 2: Privacy-Preserving Public Enclaves & Open Data Standards (Coleridge ADRF, U.S. Chamber JEDx)",
+      "Column 6: Community College & State LMI Decision Appliances (BGI, CCRC Guided Pathways)"
+    ],
+    mapColIds: ["col_5_corporate_hcm_and_internal_talent_ai", "col_1_frontier_task_payroll_telemetry", "col_2_admin_wage_enclaves_and_surveys", "col_6_state_and_college_decision_appliances"],
+    orgs: [
+      { name: "Workday, ADP Research, Gusto & Eightfold AI", orgUrl: "https://www.workday.com/", progName: "Anonymized Enterprise Task-Redistribution & Junior-Hiring Telemetry", progUrl: "https://www.adpresearch.com/" },
+      { name: "Anthropic Economic Index, OpenAI & Stanford DEL", orgUrl: "https://www.anthropic.com/economic-index", progName: "Frontier Model Task Telemetry & Econometric Harmonization", progUrl: "https://digitaleconomy.stanford.edu/" },
+      { name: "U.S. Chamber Foundation (JEDx) & Coleridge ADRF", orgUrl: "https://www.uschamberfoundation.org/", progName: "Neutral Privacy Escrow, JEDx Schema & Sub-State Public API", progUrl: "https://coleridgeinitiative.org/adrf/" }
+    ],
+    rewiring: {
+      broken: "Right now, the world's best data on how AI is changing jobs sits locked inside private corporate HRIS/HCM databases in Column 5 (Workday Skills Cloud across 60%+ of the Fortune 500, ADP's 25M payroll records, ServiceNow, Eightfold) and frontier AI lab logs in Column 1—while community colleges and state workforce agencies in Column 6 are forced to guess curriculum changes from noisy scraped job ads in Column 4.",
+      rewired: "Commissions a landmark 'Corporate Task & Entry-Ladder Data Philanthropy Compact': pays Coleridge Initiative (ADRF), Stanford DEL, and the U.S. Chamber Foundation (JEDx) to serve as a neutral, differentially private data escrow that ingests quarterly anonymized task-shift and entry-level hiring telemetry from Workday, ADP, Gusto, Eightfold, Anthropic, and OpenAI—emitting a free, standardized 'Quarterly Commuting-Zone Task & Entry-Rung Feed' directly into Column 6 college and state decision appliances.",
+      bridge: "Proprietary Corporate HCM & LLM Logs (Cols 5 & 1) → Neutral JEDx/Coleridge Privacy Escrow (Col 2) → Free Quarterly Sub-State Feed for Colleges & States (Col 6)"
+    },
+    counterfactual: {
+      faster: "Gives public community colleges and workforce boards visibility into internal corporate task restructuring 12–24 months before those changes ever appear in public job postings or BLS surveys.",
+      cheaper: "Unlocks hundreds of millions of dollars of proprietary enterprise HRIS and payroll telemetry as a free public good for a ~$3.5M philanthropic coordination investment.",
+      scale: "Covers 60%+ of Fortune 500 internal job architectures and 25M+ payroll records, mapped to 6-digit SOC/CIP codes across all 50 states."
+    },
+    memo: {
+      problem: "Our Step 1 and Step 2 analysis proved that the single biggest blind spot in labor market data is 'Inside-the-Firm Task Opacity' (Knowledge Gap 1): companies change the tasks inside existing roles and quietly freeze entry-level hiring long before they change external job titles. In Step 4, we saw that corporate HCM platforms in Column 5 (Workday, ADP, ServiceNow, Eightfold, SkyHive, Gusto) and frontier labs in Column 1 (Anthropic, OpenAI) already observe these exact shifts in real time—but there is no legal, privacy-preserving bridge connecting their internal telemetry to public community colleges or state workforce boards.",
+      solution: "Commission a $3.0M–$5.0M, 3-year 'Open Inside-the-Firm Task & Entry-Ladder Data Philanthropy Compact' co-anchored by Opportunity AI, Gates Foundation, and U.S. Chamber Foundation: (1) Neutral Escrow & Schema: Fund Coleridge Initiative (ADRF), Stanford Digital Economy Lab, and U.S. Chamber JEDx to establish a differentially private 'Corporate Task & Entry-Rung Escrow' with zero anti-trust or employer-reidentification risk; (2) Corporate Data Contributors: Recruit 5–8 anchor data contributors from Column 5 and Column 1 (Workday Skills Cloud, ADP Research, Gusto, Eightfold AI, LinkedIn Economic Graph, Anthropic Economic Index, OpenAI) to contribute quarterly aggregated telemetry on (a) which skills/tasks are being added vs. deprecated inside existing roles, and (b) junior (0–2 yr experience) vs. senior hiring ratios by metro area; and (3) Public API Distribution: Pipe the resulting quarterly feed directly into CCRC Guided Pathways colleges, Burning Glass Institute state tools, and Opportunity@Work regional compacts.",
+      whyPhilanthropy: "Enterprise HCM vendors will not share aggregated telemetry with public colleges unless a trusted, non-commercial third party (like Coleridge ADRF + Stanford DEL + U.S. Chamber JEDx) pays for the privacy engineering, legal safe-harbor framework, and public API translation.",
+      ticket: "$3.0M – $5.0M over 36 months",
+      metric: "Launch of the open Quarterly Sub-State Task & Entry-Rung API with >=4 enterprise HCM/payroll & frontier lab contributors and active ingestion by >=20 state/college systems.",
+      sources: [
+        { title: "Brynjolfsson, Chandar & Chen (Stanford DEL / ADP 2025) — High-Frequency Payroll Micro-Data Methodology", url: "https://digitaleconomy.stanford.edu/" },
+        { title: "Anthropic Economic Index (2025–2026) — Open Privacy-Preserving Task Telemetry Architecture", url: "https://www.anthropic.com/economic-index" },
+        { title: "U.S. Chamber of Commerce Foundation (JEDx) & Coleridge Initiative (ADRF) — Public-Private Employer Data Governance", url: "https://coleridgeinitiative.org/adrf/" }
+      ]
+    }
+  },
+  {
+    id: "bucket-b-02",
+    bucket: "B",
+    code: "COMMISSIONED BUILD B-02 · UNLOCKING GATE 0a & LOOP B1 (COL 2 ↔ COL 6)",
+    title: "The '35-State Enhanced Wage Record & AI Syllabus-to-Earnings Diffing' Acceleration Facility",
+    lens: "Lens 1 (Locking Hands Between NASWA/JEDx, Coleridge/RIPL, Credential Engine & CCRC Colleges)",
+    plainNodes: [
+      "Column 2: Public Statistical Spine, Enhanced Wage Records & Cloud Enclaves (Gate 0a)",
+      "Column 6: Community College Curriculum Alignment & State WIOA ETPL Verification (Flow B & Loop B1)"
+    ],
+    mapColIds: ["col_2_admin_wage_enclaves_and_surveys", "col_6_state_and_college_decision_appliances"],
+    orgs: [
+      { name: "NASWA / NLx, U.S. Chamber JEDx & Coleridge ADRF", orgUrl: "https://www.naswa.org/", progName: "State UI Enhanced Wage Record Adoption & Cross-State Cloud Enclave", progUrl: "https://coleridgeinitiative.org/adrf/" },
+      { name: "RIPL & Credential Engine (CTDL)", orgUrl: "https://ripl.org/", progName: "Cloud-Native State Data Pipelines & Machine-Readable Credential Registry", progUrl: "https://credentialengine.org/" },
+      { name: "CCRC (Teachers College) + AI Incubator Community Colleges", orgUrl: "https://ccrc.tc.columbia.edu/", progName: "Automated AI Syllabus-to-Task & Wage Outcome Diffing Engine", progUrl: "https://ccrc.tc.columbia.edu/" }
+    ],
+    rewiring: {
+      broken: "Even when states want to modernize their workforce training lists (WIOA ETPL) or community colleges want to update their syllabi for AI, two pieces of plumbing are disconnected: (1) state UI wage records lack occupation (SOC) and hours worked (Gate 0a), and (2) college course catalogs are locked in static PDFs that only report broad 6-digit CIP codes rather than the actual tasks taught in the classroom.",
+      rewired: "Pays NASWA/JEDx, Coleridge ADRF, RIPL, Credential Engine, and CCRC to lock hands across 15–20 target states: combines fast-track Enhanced Wage Record adoption (adding SOC occupation + hours to quarterly UI filings) with an open-source 'AI Syllabus-to-Wage Diffing Engine' that parses actual community college course syllabi (via CTDL), diffs them against live regional task demand, and links graduates to verified occupational earnings inside Coleridge ADRF.",
+      bridge: "AI Course Syllabus Extraction (CTDL) + Enhanced Wage Records (JEDx/ADRF in Col 2) → Automated Course-to-Occupation ROI Diffing (Col 6)"
+    },
+    counterfactual: {
+      faster: "Compresses curriculum-to-earnings feedback loops from 5–10 years of manual cohort tracking to automated annual syllabus-and-wage audits.",
+      cheaper: "Provides states with a $150K–$250K turnkey technical onboarding package (vs. $5M+ custom state IT procurement projects).",
+      scale: "Brings 15–20 additional states onto Enhanced Wage Records + Coleridge/RIPL cloud enclaves, covering >150 community colleges and >2M students."
+    },
+    memo: {
+      problem: "Why do community colleges and state workforce agencies struggle to know which courses prepare students for AI-resilient jobs? Because of a double data blind spot across Column 2 and Column 6: on the education side, states only track broad degree titles (6-digit CIP codes), not which specific skills or AI workflows are taught inside a course syllabus; on the employment side, ~38 states only track quarterly UI wages, not the graduate's occupation (SOC code) or hourly wage rate.",
+      solution: "Commission a $4.0M–$6.0M 'Enhanced Wage Record & AI Syllabus Diffing Acceleration Facility' uniting five proven specialists: (1) NASWA + U.S. Chamber JEDx provide state UI agency grants and payroll-software patches to turn on occupational SOC and hours-worked reporting across 15–20 new states; (2) Credential Engine + CCRC (with pioneer colleges like Miami Dade, Ivy Tech, and Maricopa) deploy an open-source LLM Syllabus Parser that converts college course syllabi into standardized CTDL skill/task graphs; and (3) Coleridge Initiative (ADRF) + RIPL link those course-level task graphs to quarterly Enhanced Wage Records in the cloud—showing every college dean exactly which course modules predict placement into growing, living-wage occupations.",
+      whyPhilanthropy: "Federal Workforce Data Quality Initiative (WDQI) and SLDS grants are small, siloed between DOL and ED, and cannot pay a multi-organization NGO coalition to deploy a shared cross-state syllabus-to-wage engine.",
+      ticket: "$4.0M – $6.0M over 36 months",
+      metric: "Number of states adopting Enhanced Wage Records + number of community colleges using automated syllabus-to-occupational-wage diffing to update curricula.",
+      sources: [
+        { title: "U.S. Chamber of Commerce Foundation & NASWA — JEDx Enhanced Wage Record Implementation Guide", url: "https://www.uschamberfoundation.org/" },
+        { title: "Coleridge Initiative (ADRF) & RIPL — Cloud-Native State Administrative Data Linkage", url: "https://coleridgeinitiative.org/adrf/" },
+        { title: "Credential Engine & CCRC — Mapping Postsecondary Curricula to Labor Market Outcomes", url: "https://credentialengine.org/" }
+      ]
+    }
+  },
+  {
+    id: "bucket-b-03",
+    bucket: "B",
+    code: "COMMISSIONED BUILD B-03 · SOLVING THE $4M SHELFWARE & STATE CAPACITY TRAP (COL 3 + COL 4 → COL 6)",
+    title: "The 'State LMI & Community College Decision Appliance + Embedded Fellow' Wrapper",
+    lens: "Lens 1 (Directly Operationalizing Matt Zieger & Dan Restuccia's Working Group Mandate Across Cols 3, 4 & 6)",
+    plainNodes: [
+      "Column 6: State LMI & Community College Turnkey Decision Appliances (Gate 0b & Flow B · DMs 1 & 3)",
+      "Column 3: Quarterly Calibrated Task Foresight Feeds (Metaculus + Brookings/Upjohn)",
+      "Column 4: Converting Static Exposure Dashboards Into Workflow Action Triggers (Draining Stock 2)"
+    ],
+    mapColIds: ["col_6_state_and_college_decision_appliances", "col_3_probabilistic_foresight_and_exposure", "col_4_scraped_rtlmi_and_unlinked_portals"],
+    orgs: [
+      { name: "Burning Glass Institute (BGI) & RIPL", orgUrl: "https://www.burningglassinstitute.org/", progName: "Turnkey State WIOA ETPL & Postsecondary ROI Decision Appliances", progUrl: "https://ripl.org/" },
+      { name: "CCRC + Skillful (Results for America) & National Skills Coalition", orgUrl: "https://ccrc.tc.columbia.edu/", progName: "Embedded State LMI/College Data Fellows & WIOA Policy Rewiring", progUrl: "https://results4america.org/" },
+      { name: "Renaissance + Metaculus & Brookings Metro", orgUrl: "https://www.renaissancephilanthropy.org/", progName: "Quarterly 12–36 Mo Task Tipping-Point Feed Wired Into State Appliances", progUrl: "https://www.brookings.edu/program/brookings-metro/" }
+    ],
+    rewiring: {
+      broken: "Foundations repeatedly fund $4M standalone 'AI exposure dashboards' (Column 4 / Stock 2) that sit unused because (a) they are not plugged into any statutory decision workflow, and (b) as Dan Restuccia highlighted, state LMI agencies and community colleges lack the internal analyst capacity (Gate 0b) to interpret and act on complex data feeds.",
+      rewired: "Enforces a strict 'No Dashboard Without a Decision Appliance + Embedded Capacity Wrapper' rule: pays Burning Glass Institute, RIPL, CCRC, and Metaculus/Brookings to wire live telemetry and 12–36 month task forecasts directly into a turnkey 'WIOA ETPL & College Program Approval Appliance'—bundled with a 2-year embedded State/College Data Implementation Fellow deployed via Results for America (Skillful) and National Skills Coalition.",
+      bridge: "Calibrated Task Foresight (Col 3) → Turnkey WIOA/Curriculum Decision Appliance + Embedded State Fellow (Col 6) → Statutory Training Dollar Reallocation"
+    },
+    counterfactual: {
+      faster: "Moves state workforce boards and community college systems from 'reading an AI exposure PDF' to actually approving/sunsetting funded training programs within 1–2 quarters.",
+      cheaper: "Prevents $4M+ per foundation in wasted 'dashboard shelfware' by embedding one shared decision appliance + fellow wrapper across 15 states (~$250K/state).",
+      scale: "Governs how >$1.5B in annual state WIOA, Perkins V, state grant, and Workforce Pell tuition dollars are allocated across 15 partner states."
+    },
+    memo: {
+      problem: "Two quotes from the Opportunity AI Working Group define this entire build: (1) Matt Zieger (GitLab Foundation): 'Nobody should spend $4 million building a dashboard that nobody actually uses—start from the decision-maker and work backward from the decision they have to make'; and (2) Dan Restuccia (Burning Glass Institute): 'State workforce agencies and community colleges have a massive institutional capacity gap—dropping raw data on them without decision tools and hands-on technical assistance fails every time.'",
+      solution: "Commission a $3.5M–$5.5M 'State LMI & Community College Decision Appliance + Embedded Fellow Facility' across 15 states: (1) The Turnkey Decision Appliance: Pay Burning Glass Institute, RIPL, and CCRC—fed by Metaculus/Brookings foresight (Col 3) and Anthropic/ADP task telemetry (Col 1)—to package a zero-code web appliance built around two exact statutory decisions: Decision A (State WIOA Director: 'Which training programs go on or come off our state's funded Eligible Training Provider List this quarter?') and Decision B (Community College Dean: 'Which 3 course modules in our IT, healthcare, or business tracks must be updated this semester?'); and (2) The Embedded Capacity Wrapper: Fund Results for America (Skillful State Network) and National Skills Coalition to embed a dedicated Data-to-Action Fellow inside each participating state workforce agency / community college system for 24 months to run the appliance and train permanent civil-service staff.",
+      whyPhilanthropy: "Software vendors sell raw data seat licenses (Col 4) without caring whether state agencies have the staff to act on them, and state hiring freezes prevent LMI shops from hiring modern AI data translators without an initial philanthropic fellowship bridge.",
+      ticket: "$3.5M – $5.5M over 24–36 months across 12–15 states",
+      metric: "Documented reallocation of state WIOA ETPL / Perkins / state tuition dollars toward verified high-ROI, AI-resilient programs & number of college programs updated.",
+      sources: [
+        { title: "Opportunity AI Working Group (2026) — Matt Zieger (GitLab Foundation) & Dan Restuccia (Burning Glass Institute) Synthesis", url: "https://www.burningglassinstitute.org/" },
+        { title: "Results for America / Skillful State Network — Embedding Data & Workforce Capacity with Governors", url: "https://results4america.org/" },
+        { title: "Community College Research Center (CCRC) — Program Portfolio Alignment & Guided Pathways", url: "https://ccrc.tc.columbia.edu/" }
+      ]
+    }
+  },
+  {
+    id: "bucket-b-04",
+    bucket: "B",
+    code: "COMMISSIONED BUILD B-04 · BREAKING THE 0.14% HIRING STALL & -13% JUNIOR FREEZE (COL 7 ↔ COL 5)",
+    title: "The 'Verified Work-Sample & Entry-Level AI Apprenticeship Compact' (Replacing Degree Screens With 30-Min Task Simulations)",
+    lens: "Lens 1 (Locking Hands Between Sectoral Trainers, Work-Sample Verifiers & Regional Employers) + AI Stack Root 5",
+    plainNodes: [
+      "Column 7: Regional Sectoral Compacts, Entry-Role Redesign & Work-Sample Verification (Flow C · DM 2)",
+      "Column 5: Corporate ATS/HCM Hiring Workflows (Workday, Eightfold, Enterprise Employers)"
+    ],
+    mapColIds: ["col_7_sectoral_entry_ladder_and_verification", "col_5_corporate_hcm_and_internal_talent_ai"],
+    orgs: [
+      { name: "Per Scholas, Project QUEST, Year Up United & Opportunity@Work", orgUrl: "https://perscholas.org/", progName: "Sectoral Training Cohorts & Regional STARs Employer Compacts", progUrl: "https://opportunityatwork.org/" },
+      { name: "Vervoe, CodeSignal, Karat & TestGorilla", orgUrl: "https://vervoe.com/", progName: "30-Minute AI-Graded Interactive Work-Sample & Task Simulators", progUrl: "https://codesignal.com/" },
+      { name: "Multiverse & Regional Anchor Employers", orgUrl: "https://www.multiverse.io/", progName: "Guaranteed First-Round Interview & Entry-Level AI Apprenticeship Slots", progUrl: "https://www.multiverse.io/" }
+    ],
+    rewiring: {
+      broken: "Why did corporate 'skills-based hiring' pledges move actual non-degreed hiring by only 0.14% (BGI/HBS 2024) while entry-level hiring for 22–25-year-olds dropped 13%–20%? Because in the age of ChatGPT, anyone can generate a keyword-stuffed 'skills resume' in 10 seconds—so risk-averse hiring managers ignore unverified skills badges and revert to 4-year degree screens or freeze junior hiring altogether (Loops R1 & R3).",
+      rewired: "Pairs our highest-performing sectoral trainers and regional employer compacts (Per Scholas, Project QUEST, Year Up United, Opportunity@Work + Brookings Metro) directly with interactive 30-minute work-sample verification platforms (Vervoe, CodeSignal, Karat) and enterprise ATS connectors—where regional employers co-sign a binding compact: 'Any non-degreed or early-career graduate who passes our co-designed 30-minute AI-augmented work simulation bypasses resume screening entirely into a guaranteed interview or paid apprenticeship.'",
+      bridge: "Sectoral Training (Col 7) + 30-Min Interactive Work-Sample Verification → Bypasses Resume/Degree Filter Inside Corporate ATS (Col 5) → Verified Entry-Level Hire"
+    },
+    counterfactual: {
+      faster: "Cuts employer candidate technical screening risk to a 30-minute verified task simulation and compresses graduate time-to-hire by 40–50%.",
+      cheaper: "Replaces $40,000+ four-year degree proxy signaling with a ~$15–$25 per-candidate interactive work-sample verification integrated directly into Workday/Greenhouse.",
+      scale: "Breaks the 0.14% skills-based hiring stall across 5–8 regional commuting zones, placing 5,000–10,000+ STARs and 18–25-year-old workers into AI-augmented entry roles."
+    },
+    memo: {
+      problem: "Gad Levanon's 0.14% finding (BGI/HBS 2024) exposed the fatal flaw in 'Phase 1' skills-based hiring: asking employers to drop degree requirements without giving hiring managers a trusted, low-friction way to verify what a non-degreed candidate can actually do on the job fails 99.86% of the time. And generative AI made the problem 10× worse by flooding employer Applicant Tracking Systems (ATS) with millions of AI-written resumes—causing employers to slam the door on entry-level applicants (-13% to -20% drop for ages 22–25).",
+      solution: "Commission a $3.0M–$5.0M 'Verified Work-Sample & Entry-Level AI Apprenticeship Compact' locking hands across three sets of actors in Column 7 and Column 5: (1) Sectoral & Regional Intermediaries: Opportunity@Work + Brookings Metro (across their 4–6 target regional commuting zones), Per Scholas, Project QUEST, and Year Up United; (2) Interactive Work-Sample Verifiers: Partner with Vervoe, CodeSignal, Karat, and TestGorilla to build 15 open-standard, 30-minute 'AI-Augmented Entry-Role Work Simulations' (testing whether a candidate can actually orchestrate AI agents to debug cloud infrastructure, audit healthcare billing claims, resolve complex customer escalations, or run financial reconciliations); and (3) The Employer ATS Bypass Compact: Participating regional employers wire those 30-minute work-sample scores directly into their Workday/Greenhouse/Eightfold ATS so passing sectoral graduates automatically bypass resume/degree screens into guaranteed interviews or Multiverse-style apprenticeships.",
+      whyPhilanthropy: "Commercial assessment vendors sell primarily to elite tech firms hiring senior engineers, while nonprofit sectoral trainers lack the R&D budget to co-build standardized AI work-sample simulations wired directly into regional employer ATS pipelines.",
+      ticket: "$3.0M – $5.0M over 24–36 months",
+      metric: "Conversion rate from work-sample completion to verified employer hire (targeting >100× improvement over the 0.14% baseline) & 12-month wage gains for non-degreed/22–25-year-old workers.",
+      sources: [
+        { title: "Burning Glass Institute & Harvard Business School (2024) — Skills-Based Hiring: The Long Road from Pronouncements to Practice (0.14% Shift)", url: "https://www.burningglassinstitute.org/" },
+        { title: "Opportunity@Work & Brookings Metro (2025–2026) — Regional Employer Activation & STARs Mobility", url: "https://opportunityatwork.org/" },
+        { title: "Brynjolfsson, Chandar & Chen (Stanford DEL / ADP 2025) — Entry-Level Hiring Contraction in AI-Exposed Occupations", url: "https://digitaleconomy.stanford.edu/" }
+      ]
+    }
+  },
+  {
+    id: "bucket-b-05",
+    bucket: "B",
+    code: "COMMISSIONED BUILD B-05 · SCALING PRE-LAYOFF WORKER REDEPLOYMENT (COL 8 ↔ COL 5 & COL 6)",
+    title: "The 'AI Advance-Notice & Paid Redeployment Joint Trust' Replication Incubator for Clerical, Healthcare & Hospitality Hubs",
+    lens: "Lens 3A (Filling the #1 Philanthropic Desert in Column 8) + Lens 3B (Protecting the Disproportionately Female Clerical Workforce)",
+    plainNodes: [
+      "Column 8: 'AI Advance-Notice' Joint Training Trusts & Symmetric Worker Skill Radars (Gate 0c & Loop R2)",
+      "Column 5: Employer AI Procurement Roadmaps & Internal Redeployment Commitments (Flow C)",
+      "Column 6: Community College Rapid On-the-Clock Retraining Modules (Flow B)"
+    ],
+    mapColIds: ["col_8_advance_notice_trusts_and_worker_radars", "col_5_corporate_hcm_and_internal_talent_ai", "col_6_state_and_college_decision_appliances"],
+    orgs: [
+      { name: "Kaiser-SEIU Ben Hudnall Trust, Futuro Health & Benner Center", orgUrl: "https://www.bhmt.org/", progName: "Healthcare AI Advance-Notice & Internal Redeployment Blueprint", progUrl: "https://futurohealth.org/" },
+      { name: "Culinary Academy of Las Vegas (CALV) & WRTP | BIG STEP", orgUrl: "https://www.theculinaryacademy.org/", progName: "Multi-Employer Joint Training Trust & Tech Advance-Notice Clauses", progUrl: "https://wrtp.org/" },
+      { name: "AFL-CIO Tech Institute, CWA & CareerVillage ('Coach')", orgUrl: "https://aflcio.org/tech-institute", progName: "Clerical/Call-Center AI Redeployment Labs & Worker Skill Radar", progUrl: "https://www.careervillage.org/" }
+    ],
+    rewiring: {
+      broken: "As documented in Step 2 (Shock 05), administrative, clerical, customer-service, and healthcare revenue-cycle roles—held disproportionately (70%+) by women and Black/Latina workers without four-year degrees—face the highest task overlap with agentic AI, yet 99% of U.S. workforce funding waits until AFTER workers are laid off to offer retraining.",
+      rewired: "Commissions the pioneers of Column 8 (Kaiser-SEIU Ben Hudnall Trust, Futuro Health, Culinary Academy of Las Vegas, WRTP | BIG STEP, CWA, AFL-CIO Tech Institute) to launch a 'National AI Advance-Notice & Pre-Layoff Redeployment Incubator' across 6 regional/sectoral hubs (hospital systems, state/municipal clerical civil service, customer-support centers, and hospitality)—establishing 6–12 month AI procurement advance-notice compacts paired with community college on-the-clock retraining and CareerVillage's worker skill radar.",
+      bridge: "Employer 6–12 Mo AI Rollout Notice (Col 5) → Joint Redeployment Trust + Community College Retraining (Cols 8 & 6) → Zero-Layoff Internal Transition"
+    },
+    counterfactual: {
+      faster: "Triggers worker skill transition 180–365 days BEFORE AI software goes live, completely eliminating unemployment spell duration.",
+      cheaper: "Prevents the 15%–30% permanent wage scar suffered by displaced workers who are forced into the open labor market after a layoff.",
+      scale: "Establishes 6 new regional/sectoral 'AI Advance-Notice Redeployment Compacts' covering 50,000+ frontline clerical, healthcare administrative, and service workers."
+    },
+    memo: {
+      problem: "In Step 2 and Step 3, we identified a severe equity and timing crisis: agentic AI's highest near-term task automation overlap hits administrative support, medical billing/coding, customer service, and scheduling—occupations that are >70% female and have historically served as the primary middle-class wage anchor for non-degreed women. Yet once a worker is laid off, decades of empirical labor economics (Jacobson, LaLonde & Sullivan 1993) show their earnings permanently drop by 15%–30%. The ONLY proven mechanism that prevents that wage scar is the Column 8 'Technology Advance-Notice & Paid Internal Redeployment Trust' pioneered by Kaiser Permanente + SEIU and the Culinary Academy of Las Vegas—where employers share AI procurement plans 6–12 months early and retrain affected staff on paid time for growing roles inside the same organization or region.",
+      solution: "Commission a $2.5M–$4.5M 'AI Advance-Notice & Pre-Layoff Redeployment Replication Incubator': (1) Blueprint Codification: Fund the Ben Hudnall Memorial Trust (Kaiser-SEIU), Futuro Health, the Patricia Benner Institute, the Culinary Academy of Las Vegas (CALV), WRTP | BIG STEP, and the AFL-CIO Technology Institute to publish a turnkey legal, financial, and operational toolkit for '6–12 Month AI Procurement Advance-Notice & Redeployment Compacts' (adaptable for both union labor-management partnerships and non-union multi-employer regional compacts); (2) 6 Regional Demonstration Sites: Seed 6 demonstration compacts in high-exposure clerical and service corridors (e.g., 2 regional hospital systems automating medical coding/scheduling, 2 state/county civil-service clerical workforces, 1 telecom/customer-service hub with CWA, and 1 new hospitality metro); and (3) Worker Radar Integration: Embed CareerVillage ('Coach') and SkillUp so every participating worker gets a personalized internal mobility map.",
+      whyPhilanthropy: "Public WIOA Dislocated Worker funds are legally restricted until a worker is already laid off or has received a formal WARN notice (typically 60 days—far too late to retrain for an allied health or technical role). Only philanthropy can seed the 6–12 month pre-deployment advance-notice compacts and demonstrate their ROI to governors and employers.",
+      ticket: "$2.5M – $4.5M over 36 months",
+      metric: "Number of employers/agencies adopting 6–12 month AI advance-notice protocols & % of workers in automated clerical/support roles successfully redeployed internally with >=100% wage retention.",
+      sources: [
+        { title: "Ben Hudnall Memorial Trust (Kaiser Permanente + Coalition of Kaiser Permanente Unions) — Technology Advance-Notice & Redeployment Model", url: "https://www.bhmt.org/" },
+        { title: "Futuro Health & SEIU-UHW — $130M Allied Health Workforce Pipeline", url: "https://futurohealth.org/" },
+        { title: "Culinary Academy of Las Vegas (UNITE HERE Local 226) — Contractual AI/Tech Advance-Notice & Retraining", url: "https://www.theculinaryacademy.org/" }
+      ]
+    }
+  }
+];
+
+const AI_ROOT_MAPPING = {
+  "bucket-a-01": ["ai_root_1_telemetry_spine"],
+  "bucket-a-02": ["ai_root_2_admin_enclaves_and_ewr"],
+  "bucket-a-03": ["ai_root_3_probabilistic_foresight"],
+  "bucket-a-04": ["ai_root_4_decision_appliances"],
+  "bucket-a-05": ["ai_root_5_verified_hiring_and_advance_notice"],
+  "bucket-a-06": ["ai_root_1_telemetry_spine", "ai_root_5_verified_hiring_and_advance_notice"],
+  "bucket-a-07": ["ai_root_5_verified_hiring_and_advance_notice", "ai_root_4_decision_appliances"],
+  "bucket-b-01": ["ai_root_1_telemetry_spine", "ai_root_2_admin_enclaves_and_ewr"],
+  "bucket-b-02": ["ai_root_2_admin_enclaves_and_ewr", "ai_root_4_decision_appliances"],
+  "bucket-b-03": ["ai_root_4_decision_appliances", "ai_root_3_probabilistic_foresight"],
+  "bucket-b-04": ["ai_root_5_verified_hiring_and_advance_notice"],
+  "bucket-b-05": ["ai_root_5_verified_hiring_and_advance_notice", "ai_root_4_decision_appliances"]
+};
+
+function switchGraphRoot(mode) {
+  const meadowsStrip = document.getElementById("view-meadows-strip");
+  const aiRootsStrip = document.getElementById("view-airoots-strip");
+  const btnMeadows = document.getElementById("btn-view-meadows");
+  const btnAiRoots = document.getElementById("btn-view-airoots");
+
+  if (mode === "airoots") {
+    meadowsStrip.classList.add("hidden-view");
+    aiRootsStrip.classList.add("active-view");
+    btnMeadows.classList.remove("active-root");
+    btnAiRoots.classList.add("active-root");
+  } else {
+    meadowsStrip.classList.remove("hidden-view");
+    aiRootsStrip.classList.remove("active-view");
+    btnMeadows.classList.add("active-root");
+    btnAiRoots.classList.remove("active-root");
+  }
+}
+
+function toggleOnionSkin() {
+  const box = document.getElementById("rewiring-explorer-box");
+  const btn = document.getElementById("btn-toggle-onion");
+  switchGraphRoot("meadows");
+  box.classList.toggle("onion-active");
+  btn.classList.toggle("onion-on");
+}
+
+function renderPortfolioCards() {
+  const baContainer = document.getElementById("bucket-a-container");
+  const bbContainer = document.getElementById("bucket-b-container");
+  baContainer.innerHTML = "";
+  bbContainer.innerHTML = "";
+
+  PORTFOLIO_ITEMS.forEach(item => {
+    const isA = item.bucket === "A";
+    const card = document.createElement("div");
+    card.className = `action-card ${isA ? "bucket-a-card" : "bucket-b-card"}`;
+    if (item.id === "bucket-b-05" || item.id === "bucket-a-07") {
+      card.style.gridColumn = "1 / -1";
+    }
+
+    card.innerHTML = `
+      <div>
+        <div class="ac-eyebrow">
+          <span class="ac-id ${isA ? "ba-id" : "bb-id"}">${item.code}</span>
+          <span class="ac-lens-badge">${item.lens}</span>
+        </div>
+        <h3 class="ac-title">${item.title}</h3>
+
+        <div class="ac-node-tags">
+          ${item.plainNodes.map(n => `<span class="pe-node-pill">📍 ${n}</span>`).join("")}
+        </div>
+
+        <div class="ac-orgs-box">
+          <div class="ac-orgs-label">Hyperlinked Organizations & Specific Program Pages:</div>
+          <div class="ac-org-pills">
+            ${item.orgs.map(o => `
+              <span class="org-link-pill">
+                <a href="${o.orgUrl}" target="_blank" title="Organization Homepage">🏢 ${o.name}</a>
+                <span>·</span>
+                <a href="${o.progUrl}" target="_blank" class="prog-sublink" title="Specific Program / Initiative Page">${o.progName} ↗</a>
+              </span>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="ac-rewire-box">
+          <strong>🔄 How This Rewires the System Map:</strong> ${item.rewiring.rewired}
+        </div>
+
+        <div class="counterfactual-strip">
+          <div class="cf-header">⚡ If We Funded This — Projected Counterfactual Impact (Faster · Cheaper · Higher Scale)</div>
+          <div class="cf-grid">
+            <div class="cf-cell">
+              <span class="cf-cell-title">⚡ FASTER (Speed / Delay)</span>
+              ${item.counterfactual.faster}
+            </div>
+            <div class="cf-cell">
+              <span class="cf-cell-title">💰 CHEAPER (Unit Cost)</span>
+              ${item.counterfactual.cheaper}
+            </div>
+            <div class="cf-cell">
+              <span class="cf-cell-title">📈 HIGHER SCALE & VERIFIED ROI</span>
+              ${item.counterfactual.scale}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ac-actions-row">
+        <button class="btn-memo" onclick="openMemo('${item.id}')">📄 Open Executive Investment Memo & Provenance →</button>
+        <button class="btn-highlight-map" onclick="highlightRewiring('${item.id}', null, true)">🔦 Show Rewiring on System Map ↑</button>
+      </div>
+    `;
+
+    if (isA) {
+      baContainer.appendChild(card);
+    } else {
+      bbContainer.appendChild(card);
+    }
+  });
+}
+
+function highlightRewiring(itemId, btnEl, scrollToMap = false) {
+  document.querySelectorAll("#rewire-toolbar-btns .rewire-chip-btn").forEach(b => {
+    b.classList.remove("active-ba", "active-bb");
+  });
+
+  const allCols = [
+    "col_1_frontier_task_payroll_telemetry", "col_2_admin_wage_enclaves_and_surveys",
+    "col_3_probabilistic_foresight_and_exposure", "col_4_scraped_rtlmi_and_unlinked_portals",
+    "col_5_corporate_hcm_and_internal_talent_ai", "col_6_state_and_college_decision_appliances",
+    "col_7_sectoral_entry_ladder_and_verification", "col_8_advance_notice_trusts_and_worker_radars"
+  ];
+  const allAiRoots = [
+    "ai_root_1_telemetry_spine", "ai_root_2_admin_enclaves_and_ewr",
+    "ai_root_3_probabilistic_foresight", "ai_root_4_decision_appliances",
+    "ai_root_5_verified_hiring_and_advance_notice"
+  ];
+
+  if (itemId === "all") {
+    if (btnEl) btnEl.classList.add("active-ba");
+    allCols.forEach(c => {
+      const el = document.getElementById("map-col-" + c);
+      if (el) el.classList.remove("dimmed-node", "rewired-highlight-ba", "rewired-highlight-bb");
+    });
+    allAiRoots.forEach(r => {
+      const el = document.getElementById("ai-root-" + r);
+      if (el) el.classList.remove("dimmed-node", "rewired-highlight-ba", "rewired-highlight-bb");
+    });
+    document.getElementById("rib-broken").innerHTML = "Public surveys lag by 18–36 months while ~38 states lack occupational codes on UI wage records (Col 2); funders risk spending $4M on unused exposure dashboards (Col 4); understaffed state LMI shops lack decision appliances (Col 6); corporate skills-hiring pledges move &lt;0.14% of jobs while junior hiring drops -13% to -20% (Col 7); and workers get zero advance notice before clerical/support tasks are automated (Col 8).";
+    document.getElementById("rib-rewired").innerHTML = "Select any Bucket A or Bucket B intervention above (or switch between the <strong>8 System Columns</strong> and the <strong>5 AI Stack Roots</strong>) to see how each bet wires data generators (Cols 1–4) directly into practitioner decision workflows (Cols 5–8).";
+    document.getElementById("rib-counterfactual").innerHTML = "<strong>Showing all 12 Portfolio Bets.</strong> Click any specific bet to isolate its system rewiring and counterfactual ROI.";
+    return;
+  }
+
+  const item = PORTFOLIO_ITEMS.find(i => i.id === itemId);
+  if (!item) return;
+
+  const isA = item.bucket === "A";
+  if (btnEl) {
+    btnEl.classList.add(isA ? "active-ba" : "active-bb");
+  } else {
+    const buttons = document.querySelectorAll("#rewire-toolbar-btns .rewire-chip-btn");
+    buttons.forEach(b => {
+      if (b.getAttribute("onclick") && b.getAttribute("onclick").includes(itemId)) {
+        b.classList.add(isA ? "active-ba" : "active-bb");
+      }
+    });
+  }
+
+  allCols.forEach(c => {
+    const el = document.getElementById("map-col-" + c);
+    if (!el) return;
+    el.classList.remove("dimmed-node", "rewired-highlight-ba", "rewired-highlight-bb");
+    if (item.mapColIds.includes(c)) {
+      el.classList.add(isA ? "rewired-highlight-ba" : "rewired-highlight-bb");
+    } else {
+      el.classList.add("dimmed-node");
+    }
+  });
+
+  const itemAiRoots = AI_ROOT_MAPPING[itemId] || [];
+  allAiRoots.forEach(r => {
+    const el = document.getElementById("ai-root-" + r);
+    if (!el) return;
+    el.classList.remove("dimmed-node", "rewired-highlight-ba", "rewired-highlight-bb");
+    if (itemAiRoots.includes(r)) {
+      el.classList.add(isA ? "rewired-highlight-ba" : "rewired-highlight-bb");
+    } else {
+      el.classList.add("dimmed-node");
+    }
+  });
+
+  document.getElementById("rib-broken").innerHTML = `<strong>${item.title}:</strong> ${item.rewiring.broken}`;
+  document.getElementById("rib-rewired").innerHTML = `<strong>Rewired Flow:</strong> ${item.rewiring.rewired}<br><span style="color:var(--violet);font-weight:600;">🔗 Bridge: ${item.rewiring.bridge}</span>`;
+  document.getElementById("rib-counterfactual").innerHTML = `<strong>⚡ Faster:</strong> ${item.counterfactual.faster}<br><strong>💰 Cheaper:</strong> ${item.counterfactual.cheaper}<br><strong>📈 Scale:</strong> ${item.counterfactual.scale}`;
+
+  if (scrollToMap) {
+    document.getElementById("sec-map").scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+function openMemo(itemId) {
+  const item = PORTFOLIO_ITEMS.find(i => i.id === itemId);
+  if (!item) return;
+  const isA = item.bucket === "A";
+  const modal = document.getElementById("memo-modal-content");
+
+  modal.innerHTML = `
+    <button class="memo-close-btn" onclick="closeMemo()">✕ Close Memo (Esc)</button>
+    <div class="ac-eyebrow" style="margin-bottom:6px;">
+      <span class="ac-id ${isA ? "ba-id" : "bb-id"}">${item.code}</span>
+      <span class="ac-lens-badge">${item.lens}</span>
+    </div>
+    <h2 style="font-size:24px; margin-bottom:10px;">Executive Investment Memo: ${item.title}</h2>
+    <div class="ac-node-tags">
+      ${item.plainNodes.map(n => `<span class="pe-node-pill">📍 System Touchpoint: ${n}</span>`).join("")}
+    </div>
+
+    <div class="memo-section">
+      <h4>1. The Problem in Plain English (What Is Broken & What the Evidence Shows)</h4>
+      <p style="font-size:13.5px; color:var(--ink-2); margin:0;">${item.memo.problem}</p>
+    </div>
+
+    <div class="memo-section">
+      <h4>2. The Proposed Solution & Why Philanthropy Must Lead</h4>
+      <p style="font-size:13.5px; color:var(--ink-2); margin:0 0 10px;"><strong>What to Fund:</strong> ${item.memo.solution}</p>
+      <p style="font-size:13.5px; color:var(--ink-2); margin:0;"><strong>Why Commercial Markets Won't Solve This Alone:</strong> ${item.memo.whyPhilanthropy}</p>
+    </div>
+
+    <div class="memo-section">
+      <h4>3. Visual System Map Rewiring (Before vs. After)</h4>
+      <div class="before-after-grid">
+        <div class="ba-box-red">
+          <strong style="color:var(--coral);">🔴 Broken Status Quo Before This Bet:</strong><br>
+          ${item.rewiring.broken}
+        </div>
+        <div class="ba-box-green">
+          <strong style="color:var(--teal);">🟢 Rewired System Flow After This Bet:</strong><br>
+          ${item.rewiring.rewired}<br>
+          <span style="display:inline-block; margin-top:6px; font-weight:600; color:var(--ink);">🔗 System Bridge: ${item.rewiring.bridge}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="memo-section">
+      <h4>4. "If We Funded This" — Projected Counterfactual Impact (Faster · Cheaper · Higher Scale)</h4>
+      <div class="cf-grid">
+        <div class="cf-cell">
+          <span class="cf-cell-title">⚡ FASTER (Speed & Delay Reduction)</span>
+          ${item.counterfactual.faster}
+        </div>
+        <div class="cf-cell">
+          <span class="cf-cell-title">💰 CHEAPER (Unit-Cost & Leverage)</span>
+          ${item.counterfactual.cheaper}
+        </div>
+        <div class="cf-cell">
+          <span class="cf-cell-title">📈 HIGHER SCALE & VERIFIED ROI</span>
+          ${item.counterfactual.scale}
+        </div>
+      </div>
+      <div style="margin-top:10px; font-size:12.5px; background:var(--surface-alt); padding:10px 14px; border-radius:8px;">
+        <strong>Illustrative Ticket / Budget:</strong> ${item.memo.ticket} &nbsp;|&nbsp;
+        <strong>Primary Verification Metric:</strong> ${item.memo.metric}
+      </div>
+    </div>
+
+    <div class="memo-section">
+      <h4>5. Hyperlinked Organizations, Specific Program Pages & Source Provenance (00-sources)</h4>
+      <div style="margin-bottom:10px;">
+        <div class="ac-orgs-label">Organizations & Program Pages:</div>
+        <div class="ac-org-pills">
+          ${item.orgs.map(o => `
+            <span class="org-link-pill">
+              <a href="${o.orgUrl}" target="_blank">🏢 ${o.name} (Homepage)</a>
+              <span>·</span>
+              <a href="${o.progUrl}" target="_blank" class="prog-sublink">${o.progName} (Program Page ↗)</a>
+            </span>
+          `).join("")}
+        </div>
+      </div>
+      <div>
+        <div class="ac-orgs-label">Primary Empirical & OAI Provenance Sources (00-sources/labor-market-data/sources.yaml):</div>
+        <ul style="margin:4px 0 0; padding-left:18px; font-size:12.5px;">
+          ${item.memo.sources.map(s => `<li style="margin-bottom:4px;"><a href="${s.url}" target="_blank">${s.title} ↗</a></li>`).join("")}
+        </ul>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("memo-backdrop").classList.add("open");
+}
+
+function closeMemo() {
+  document.getElementById("memo-backdrop").classList.remove("open");
+}
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeMemo();
+});
+
+renderPortfolioCards();
+</script>
+</body>
+</html>
